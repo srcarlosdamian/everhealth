@@ -694,6 +694,48 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       </div>
                     </div>
 
+                    {/* Navegación entre Versiones (V1, V2, V3) */}
+                    <div className="w-full p-2.5 rounded-[8px] bg-[#f8fafc] border border-[#e2e8f0] flex flex-col gap-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[12px] font-bold text-black">
+                          Versiones del portal
+                        </span>
+                        <span className="text-[10px] font-bold text-[#64748b] uppercase">
+                          3 activas
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setIsDesignSystemHover(false)}
+                          className="h-[30px] rounded-[6px] text-[12px] font-bold bg-[#d50475] border border-[#d50475] text-white cursor-pointer"
+                          title="Versión 1 (Actual)"
+                        >
+                          V1
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            window.location.href = `${import.meta.env.BASE_URL}v2`;
+                          }}
+                          className="h-[30px] rounded-[6px] text-[12px] font-bold bg-white border border-[#cbd5e1] text-black hover:border-black transition-colors cursor-pointer"
+                          title="Ir a Versión 2"
+                        >
+                          V2
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            window.location.href = `${import.meta.env.BASE_URL}v3`;
+                          }}
+                          className="h-[30px] rounded-[6px] text-[12px] font-bold bg-white border border-[#cbd5e1] text-black hover:border-black transition-colors cursor-pointer"
+                          title="Ir a Versión 3"
+                        >
+                          V3
+                        </button>
+                      </div>
+                    </div>
+
                     {/* Opción 4: Ir directamente al Sistema de Diseño */}
                     <button
                       type="button"
