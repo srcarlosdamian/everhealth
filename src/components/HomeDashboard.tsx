@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Sidebar } from './Sidebar';
 import { EVR100Home } from './EVR100Home';
 import { SolicitarChat } from './SolicitarChat';
@@ -80,24 +80,26 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   const [isLiveConsultationBannerActive, setIsLiveConsultationBannerActive] = useState(false);
   const [isDesignSystemHover, setIsDesignSystemHover] = useState(false);
   const [contentWidth, setContentWidth] = useState<1100 | 1200 | 1300>(1200);
-  const designSystemHoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const designSystemMenuRef = useRef<HTMLDivElement>(null);
 
-  const openDesignSystemMenu = () => {
-    if (designSystemHoverTimerRef.current) {
-      clearTimeout(designSystemHoverTimerRef.current);
-      designSystemHoverTimerRef.current = null;
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (designSystemMenuRef.current && !designSystemMenuRef.current.contains(e.target as Node)) {
+        setIsDesignSystemHover(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsDesignSystemHover(false);
+    };
+    if (isDesignSystemHover) {
+      document.addEventListener('mousedown', onOutside);
+      window.addEventListener('keydown', onKey);
     }
-    setIsDesignSystemHover(true);
-  };
-
-  const closeDesignSystemMenuWithDelay = () => {
-    if (designSystemHoverTimerRef.current) {
-      clearTimeout(designSystemHoverTimerRef.current);
-    }
-    designSystemHoverTimerRef.current = setTimeout(() => {
-      setIsDesignSystemHover(false);
-    }, 220);
-  };
+    return () => {
+      document.removeEventListener('mousedown', onOutside);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isDesignSystemHover]);
   const [isChatModalOpen, setIsChatModalOpen] = useState(false);
   const [chatModalTab, setChatModalTab] = useState<'agendar' | 'ahora'>('agendar');
   const [isDocsModalOpen, setIsDocsModalOpen] = useState(false);
@@ -542,136 +544,114 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               )}
             </div>
 
-            {/* Extras visibles en Desktop */}
+            {/* Extras visibles en Desktop: Dropdown fijo de Estilos / Pruebas */}
             <div className="hidden lg:flex items-center gap-3">
-              <div
-                className="relative"
-                onMouseEnter={openDesignSystemMenu}
-                onMouseLeave={closeDesignSystemMenuWithDelay}
-              >
+              <div className="relative" ref={designSystemMenuRef}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setIsDesignSystemHover(false);
-                    setCurrentView('design-system');
-                  }}
-                  className="text-black hover:opacity-75 p-1.5 cursor-pointer transition-opacity flex items-center justify-center rounded-[6px] hover:bg-[#f1f5f9]"
-                  title="Sistema de Diseño (Página completa)"
-                  aria-label="Sistema de Diseño"
+                  onClick={() => setIsDesignSystemHover((v) => !v)}
+                  aria-expanded={isDesignSystemHover}
+                  aria-haspopup="menu"
+                  className={`p-1.5 cursor-pointer transition-colors flex items-center justify-center rounded-[6px] ${
+                    isDesignSystemHover
+                      ? 'bg-[#f1f5f9] text-[#d50475]'
+                      : 'text-black hover:bg-[#f1f5f9]'
+                  }`}
+                  title="Estilos, anchura y versiones"
+                  aria-label="Estilos, anchura y versiones"
                 >
                   <Palette className="w-[20px] h-[20px]" />
                 </button>
 
-                {/* Dropdown al mantener el cursor encima con puente invisible (pt-2) y delay de cierre */}
                 {isDesignSystemHover && (
                   <div
-                    className="absolute right-0 top-full pt-2 z-50"
-                    onMouseEnter={openDesignSystemMenu}
-                    onMouseLeave={closeDesignSystemMenuWithDelay}
+                    role="menu"
+                    className="absolute right-0 top-[calc(100%+8px)] z-50 w-[290px] bg-white rounded-[10px] shadow-[0_16px_40px_rgba(0,0,0,0.16)] border border-[#e2e8f0] p-3 flex flex-col gap-3 animate-fadeIn font-[family-name:Helvetica]"
                   >
-                    <div className="w-[310px] bg-white rounded-[10px] shadow-[0_16px_40px_rgba(0,0,0,0.16)] p-2.5 border border-[#e2e8f0] flex flex-col gap-2 animate-fadeIn font-[family-name:Helvetica]">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#f1f5f9] px-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
-                        Sistema & Calidad
+                    {/* 1. Vistas y prototipos */}
+                    <div className="flex flex-col gap-0.5">
+                      <span className="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+                        Estilos y demos
                       </span>
-                      <span className="text-[10px] text-[#94a3b8] bg-[#f1f5f9] px-1.5 py-0.5 rounded">
-                        SSOT
-                      </span>
-                    </div>
 
-                    {/* Opción 1: Ver Modal de Calificación NPS */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsDesignSystemHover(false);
-                        setIsCalificacionModalOpen(true);
-                      }}
-                      className="w-full p-2.5 rounded-[8px] bg-[#fdf2f8] hover:bg-[#fce7f3] border border-[#fbcfe8] flex flex-col gap-1 text-left transition-colors cursor-pointer group"
-                    >
-                      <div className="flex items-center justify-between w-full">
-                        <div className="flex items-center gap-2">
-                          <Star className="w-4 h-4 text-[#d50475] fill-[#d50475]" />
-                          <span className="text-[13px] font-bold text-black group-hover:text-[#d50475] transition-colors">
-                            Modal de Calificación (NPS)
-                          </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsDesignSystemHover(false);
+                          setCurrentView('design-system');
+                        }}
+                        className="w-full px-2 py-2 rounded-[6px] hover:bg-[#f8fafc] flex items-center justify-between text-left transition-colors cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Palette className="w-4 h-4 text-[#d50475]" />
+                          <span className="text-[13px] font-medium text-black">Sistema de Diseño</span>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#d50475] group-hover:translate-x-0.5 transition-transform" />
-                      </div>
-                      <p className="text-[11px] text-[#64748b] leading-tight">
-                        Del 1 al 10, ¿qué tanto recomendarías nuestro servicio?
-                      </p>
-                    </button>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#94a3b8]" />
+                      </button>
 
-                    {/* Opción 2: Ver cuando hay un chat en vivo (Toggle) */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsDesignSystemHover(false);
-                        setIsLiveConsultationBannerActive(!isLiveConsultationBannerActive);
-                      }}
-                      className={`w-full p-2.5 rounded-[8px] border flex flex-col gap-1 text-left transition-colors cursor-pointer group ${
-                        isLiveConsultationBannerActive
-                          ? 'bg-[#fdf2f8] border-[#fbcfe8] hover:bg-[#fce7f3]'
-                          : 'bg-[#f8fafc] border-[#e2e8f0] hover:bg-[#f1f5f9]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between w-full">
-                        <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsDesignSystemHover(false);
+                          setIsCalificacionModalOpen(true);
+                        }}
+                        className="w-full px-2 py-2 rounded-[6px] hover:bg-[#f8fafc] flex items-center justify-between text-left transition-colors cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Star className="w-4 h-4 text-[#64748b]" />
+                          <span className="text-[13px] font-medium text-black">Calificación (NPS)</span>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#94a3b8]" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsLiveConsultationBannerActive(!isLiveConsultationBannerActive);
+                        }}
+                        className="w-full px-2 py-2 rounded-[6px] hover:bg-[#f8fafc] flex items-center justify-between text-left transition-colors cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2.5">
                           <MessageSquare className={`w-4 h-4 ${isLiveConsultationBannerActive ? 'text-[#d50475]' : 'text-[#64748b]'}`} />
-                          <span className="text-[13px] font-bold text-black group-hover:text-[#d50475] transition-colors">
-                            {isLiveConsultationBannerActive ? 'Ocultar consulta en vivo' : 'Ver cuando hay un chat en vivo'}
-                          </span>
+                          <span className="text-[13px] font-medium text-black">Chat en vivo</span>
                         </div>
                         <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ${
                           isLiveConsultationBannerActive
                             ? 'bg-[#d50475] text-white'
-                            : 'bg-[#e2e8f0] text-[#475569]'
+                            : 'bg-[#f1f5f9] text-[#64748b]'
                         }`}>
-                          {isLiveConsultationBannerActive ? 'Activo' : 'Simular'}
+                          {isLiveConsultationBannerActive ? 'On' : 'Off'}
                         </span>
-                      </div>
-                      <p className="text-[11px] text-[#64748b] leading-tight">
-                        {isLiveConsultationBannerActive
-                          ? 'Cinta rosa activa bajo la barra de navegación'
-                          : 'Muestra la cinta rosa de consulta en curso'}
-                      </p>
-                    </button>
+                      </button>
 
-                    {/* Opción 3: Simular Videoconsulta (Google Meet) */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsDesignSystemHover(false);
-                        setVideoDoctorName('Dr. Bruno Peñas');
-                        setVideoSpecialty('Medicina General · Ever Health');
-                        setVideoReason('Primera consulta - Test');
-                        setIsVideoConsultaActivaOpen(true);
-                      }}
-                      className="w-full p-2.5 rounded-[8px] bg-[#f8fafc] hover:bg-[#f1f5f9] border border-[#e2e8f0] flex flex-col gap-1 text-left transition-colors cursor-pointer group"
-                    >
-                      <div className="flex items-center justify-between w-full">
-                        <div className="flex items-center gap-2">
-                          <Video className="w-4 h-4 text-[#d50475]" />
-                          <span className="text-[13px] font-bold text-black group-hover:text-[#d50475] transition-colors">
-                            Videoconsulta (Google Meet)
-                          </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsDesignSystemHover(false);
+                          setVideoDoctorName('Dr. Bruno Peñas');
+                          setVideoSpecialty('Medicina General · Ever Health');
+                          setVideoReason('Primera consulta - Test');
+                          setIsVideoConsultaActivaOpen(true);
+                        }}
+                        className="w-full px-2 py-2 rounded-[6px] hover:bg-[#f8fafc] flex items-center justify-between text-left transition-colors cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Video className="w-4 h-4 text-[#64748b]" />
+                          <span className="text-[13px] font-medium text-black">Videoconsulta (Meet)</span>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#d50475] group-hover:translate-x-0.5 transition-transform" />
-                      </div>
-                      <p className="text-[11px] text-[#64748b] leading-tight">
-                        Lobby minimalista blanco y consulta con 2 vistas + chat lateral
-                      </p>
-                    </button>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#94a3b8]" />
+                      </button>
+                    </div>
 
-                    {/* Selector de anchura de contenido (1100 / 1200 / 1300px) excepto Home */}
-                    <div className="w-full p-2.5 rounded-[8px] bg-[#f8fafc] border border-[#e2e8f0] flex flex-col gap-1.5">
+                    <div className="border-t border-[#f1f5f9]" />
+
+                    {/* 2. Anchura de páginas (excepto Home) */}
+                    <div className="flex flex-col gap-1.5 px-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[12px] font-bold text-black">
-                          Anchura de páginas
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+                          Anchura (sin Home)
                         </span>
-                        <span className="text-[10px] font-bold text-[#64748b] uppercase">
-                          Sin Home
-                        </span>
+                        <span className="text-[10px] font-bold text-black">{contentWidth}px</span>
                       </div>
                       <div className="grid grid-cols-3 gap-1.5">
                         {([1100, 1200, 1300] as const).map((w) => {
@@ -684,27 +664,24 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                               className={`h-[30px] rounded-[6px] text-[12px] font-bold transition-colors cursor-pointer border ${
                                 active
                                   ? 'bg-[#d50475] border-[#d50475] text-white'
-                                  : 'bg-white border-[#cbd5e1] text-black hover:border-black'
+                                  : 'bg-white border-[#e2e8f0] text-black hover:border-black'
                               }`}
                             >
-                              {w}px
+                              {w}
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
-                    {/* Navegación entre Versiones (V1, V2, V3) */}
-                    <div className="w-full p-2.5 rounded-[8px] bg-[#f8fafc] border border-[#e2e8f0] flex flex-col gap-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[12px] font-bold text-black">
-                          Versiones del portal
-                        </span>
-                        <span className="text-[10px] font-bold text-[#64748b] uppercase">
-                          3 activas
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-3 gap-1.5">
+                    <div className="border-t border-[#f1f5f9]" />
+
+                    {/* 3. Versiones del portal */}
+                    <div className="flex flex-col gap-1.5 px-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+                        Versiones
+                      </span>
+                      <div className="grid grid-cols-4 gap-1.5">
                         <button
                           type="button"
                           onClick={() => setIsDesignSystemHover(false)}
@@ -713,48 +690,20 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         >
                           V1
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            window.location.href = `${import.meta.env.BASE_URL}v2`;
-                          }}
-                          className="h-[30px] rounded-[6px] text-[12px] font-bold bg-white border border-[#cbd5e1] text-black hover:border-black transition-colors cursor-pointer"
-                          title="Ir a Versión 2"
-                        >
-                          V2
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            window.location.href = `${import.meta.env.BASE_URL}v3`;
-                          }}
-                          className="h-[30px] rounded-[6px] text-[12px] font-bold bg-white border border-[#cbd5e1] text-black hover:border-black transition-colors cursor-pointer"
-                          title="Ir a Versión 3"
-                        >
-                          V3
-                        </button>
+                        {(['v2', 'v3', 'v4'] as const).map((v) => (
+                          <button
+                            key={v}
+                            type="button"
+                            onClick={() => {
+                              window.location.href = `${import.meta.env.BASE_URL}${v}`;
+                            }}
+                            className="h-[30px] rounded-[6px] text-[12px] font-bold bg-white border border-[#e2e8f0] text-black hover:border-black transition-colors cursor-pointer uppercase"
+                            title={`Ir a ${v.toUpperCase()}`}
+                          >
+                            {v}
+                          </button>
+                        ))}
                       </div>
-                    </div>
-
-                    {/* Opción 4: Ir directamente al Sistema de Diseño */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsDesignSystemHover(false);
-                        setCurrentView('design-system');
-                      }}
-                      className="w-full px-2.5 py-2 rounded-[6px] hover:bg-[#f1f5f9] flex items-center justify-between text-left transition-colors cursor-pointer text-black"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <Palette className="w-4 h-4 text-[#64748b]" />
-                        <span className="text-[13px] font-medium text-black">
-                          Explorar Sistema de Diseño
-                        </span>
-                      </div>
-                      <span className="text-[11px] font-bold text-[#d50475] uppercase">
-                        Abrir
-                      </span>
-                    </button>
                     </div>
                   </div>
                 )}

@@ -19,6 +19,7 @@ import { V2Historial } from './components/V2Historial';
 import { V2Perfil } from './components/V2Perfil';
 import { V2ModalSolicitarChat } from './components/V2ModalSolicitarChat';
 import { V2ModalVideoConsulta } from './components/V2ModalVideoConsulta';
+import { VersionSwitcher } from '../VersionSwitcher';
 
 type V2View = 'home' | 'historial-consultas' | 'mi-perfil';
 
@@ -147,6 +148,8 @@ export const V2App: React.FC = () => {
           >
             <HelpCircle className="w-5 h-5" />
           </button>
+
+          <VersionSwitcher currentVersion="v2" />
 
           <button
             type="button"

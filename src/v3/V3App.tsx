@@ -19,6 +19,7 @@ import { V3Historial } from './components/V3Historial';
 import { V3Perfil } from './components/V3Perfil';
 import { V3ModalSolicitarChat } from './components/V3ModalSolicitarChat';
 import { V3ModalVideoConsulta } from './components/V3ModalVideoConsulta';
+import { VersionSwitcher } from '../VersionSwitcher';
 
 type V3View = 'home' | 'historial-consultas' | 'mi-perfil';
 
@@ -146,6 +147,11 @@ export const V3App: React.FC = () => {
           >
             <HelpCircle className="w-5 h-5" />
           </button>
+
+          <VersionSwitcher
+            currentVersion="v3"
+            buttonClassName="w-10 h-10 rounded-[4px] hover:bg-[#f7f7f5] flex items-center justify-center text-[#52534f] cursor-pointer"
+          />
 
           <button
             type="button"
