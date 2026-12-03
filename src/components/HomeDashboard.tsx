@@ -79,7 +79,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   const [isCalificacionModalOpen, setIsCalificacionModalOpen] = useState(false);
   const [isLiveConsultationBannerActive, setIsLiveConsultationBannerActive] = useState(false);
   const [isDesignSystemHover, setIsDesignSystemHover] = useState(false);
-  const [contentWidth, setContentWidth] = useState<1100 | 1200 | 1300>(1200);
+  const [homeWidth, setHomeWidth] = useState<800 | 1100 | 1200 | 1300>(800);
+  const [contentWidth, setContentWidth] = useState<800 | 1100 | 1200 | 1300>(1200);
+  const activeWidth = currentView === 'home' ? homeWidth : contentWidth;
   const designSystemMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -645,22 +647,25 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
                     <div className="border-t border-[#f1f5f9]" />
 
-                    {/* 2. Anchura de páginas (excepto Home) */}
+                    {/* 2. Anchura de páginas (Home defecto 800px, resto defecto 1200px) */}
                     <div className="flex flex-col gap-1.5 px-1">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-                          Anchura (sin Home)
+                          {currentView === 'home' ? 'Anchura Home' : 'Anchura páginas'}
                         </span>
-                        <span className="text-[10px] font-bold text-black">{contentWidth}px</span>
+                        <span className="text-[10px] font-bold text-black">{activeWidth}px</span>
                       </div>
-                      <div className="grid grid-cols-3 gap-1.5">
-                        {([1100, 1200, 1300] as const).map((w) => {
-                          const active = contentWidth === w;
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {([800, 1100, 1200, 1300] as const).map((w) => {
+                          const active = activeWidth === w;
                           return (
                             <button
                               key={w}
                               type="button"
-                              onClick={() => setContentWidth(w)}
+                              onClick={() => {
+                                if (currentView === 'home') setHomeWidth(w);
+                                else setContentWidth(w);
+                              }}
                               className={`h-[30px] rounded-[6px] text-[12px] font-bold transition-colors cursor-pointer border ${
                                 active
                                   ? 'bg-[#d50475] border-[#d50475] text-white'
@@ -1040,10 +1045,18 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
         {/* Body Content - Ancho unificado sin saltos ni animaciones de crecimiento */}
         <main
-          style={{ '--v1-content-max-width': `${contentWidth}px` } as React.CSSProperties}
-          className="flex-1 px-4 sm:px-8 pt-[24px] pb-[48px] flex justify-center items-start"
+          style={
+            {
+              '--v1-content-max-width': `${contentWidth}px`,
+              '--v1-home-max-width': `${homeWidth}px`,
+            } as React.CSSProperties
+          }
+          className="flex-1 px-4 sm:px-8 pt-[24px] pb-[48px] flex justify-center items-start min-w-0"
         >
-          <div className="w-full max-w-[1200px] mx-auto subtle-fade">
+          <div
+            style={{ maxWidth: `${activeWidth}px` }}
+            className="w-full mx-auto subtle-fade"
+          >
             {currentView === 'home' && (
               <EVR100Home
                 userName={userName}
