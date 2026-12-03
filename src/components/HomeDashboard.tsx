@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Sidebar } from './Sidebar';
 import { EVR100Home } from './EVR100Home';
 import { SolicitarChat } from './SolicitarChat';
@@ -79,6 +79,24 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   const [isCalificacionModalOpen, setIsCalificacionModalOpen] = useState(false);
   const [isLiveConsultationBannerActive, setIsLiveConsultationBannerActive] = useState(false);
   const [isDesignSystemHover, setIsDesignSystemHover] = useState(false);
+  const designSystemHoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openDesignSystemMenu = () => {
+    if (designSystemHoverTimerRef.current) {
+      clearTimeout(designSystemHoverTimerRef.current);
+      designSystemHoverTimerRef.current = null;
+    }
+    setIsDesignSystemHover(true);
+  };
+
+  const closeDesignSystemMenuWithDelay = () => {
+    if (designSystemHoverTimerRef.current) {
+      clearTimeout(designSystemHoverTimerRef.current);
+    }
+    designSystemHoverTimerRef.current = setTimeout(() => {
+      setIsDesignSystemHover(false);
+    }, 220);
+  };
   const [isChatModalOpen, setIsChatModalOpen] = useState(false);
   const [chatModalTab, setChatModalTab] = useState<'agendar' | 'ahora'>('agendar');
   const [isDocsModalOpen, setIsDocsModalOpen] = useState(false);
@@ -527,8 +545,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             <div className="hidden lg:flex items-center gap-3">
               <div
                 className="relative"
-                onMouseEnter={() => setIsDesignSystemHover(true)}
-                onMouseLeave={() => setIsDesignSystemHover(false)}
+                onMouseEnter={openDesignSystemMenu}
+                onMouseLeave={closeDesignSystemMenuWithDelay}
               >
                 <button
                   type="button"
@@ -543,13 +561,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   <Palette className="w-[20px] h-[20px]" />
                 </button>
 
-                {/* Dropdown al mantener el cursor encima según la solicitud */}
+                {/* Dropdown al mantener el cursor encima con puente invisible (pt-2) y delay de cierre */}
                 {isDesignSystemHover && (
                   <div
-                    className="absolute right-0 top-[calc(100%+6px)] z-50 w-[310px] bg-white rounded-[10px] shadow-[0_16px_40px_rgba(0,0,0,0.16)] p-2.5 border border-[#e2e8f0] flex flex-col gap-2 animate-fadeIn font-[family-name:Helvetica]"
-                    onMouseEnter={() => setIsDesignSystemHover(true)}
-                    onMouseLeave={() => setIsDesignSystemHover(false)}
+                    className="absolute right-0 top-full pt-2 z-50"
+                    onMouseEnter={openDesignSystemMenu}
+                    onMouseLeave={closeDesignSystemMenuWithDelay}
                   >
+                    <div className="w-[310px] bg-white rounded-[10px] shadow-[0_16px_40px_rgba(0,0,0,0.16)] p-2.5 border border-[#e2e8f0] flex flex-col gap-2 animate-fadeIn font-[family-name:Helvetica]">
                     <div className="flex items-center justify-between pb-2 border-b border-[#f1f5f9] px-1">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
                         Sistema & Calidad
@@ -662,6 +681,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         Abrir
                       </span>
                     </button>
+                    </div>
                   </div>
                 )}
               </div>
