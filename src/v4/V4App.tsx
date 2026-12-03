@@ -166,12 +166,11 @@ export const V4App: React.FC = () => {
             onClick={() => setUserMenuOpen((v) => !v)}
             aria-haspopup="menu"
             aria-expanded={userMenuOpen}
-            className="flex items-center gap-2.5 h-[40px] pl-3 pr-2 rounded-[8px] hover:bg-[#f8fafc] transition-colors cursor-pointer"
+            title={userName}
+            aria-label={`Menú de ${userName}`}
+            className="flex items-center gap-1.5 p-1 rounded-[8px] hover:bg-[#f8fafc] transition-colors cursor-pointer"
           >
-            <span className="hidden sm:inline text-[14px] font-bold text-black">
-              {userName}
-            </span>
-            <div className="w-8 h-8 rounded-full bg-[#0f172a] text-white text-[12px] font-bold flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-[6px] bg-[#f8fafc] border border-[#cbd5e1] text-black text-[12px] font-bold flex items-center justify-center shrink-0">
               {initials}
             </div>
             <ChevronDown
