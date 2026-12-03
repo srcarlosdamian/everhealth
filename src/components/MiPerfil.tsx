@@ -161,7 +161,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
   };
 
   return (
-    <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-6 animate-fadeIn font-[family-name:Helvetica]">
+    <div className="w-full max-w-[var(--v1-content-max-width,1200px)] mx-auto flex flex-col gap-6 animate-fadeIn font-[family-name:Helvetica]">
       
       {/* Encabezado Principal: Perfil */}
       <div className="flex flex-col gap-1">

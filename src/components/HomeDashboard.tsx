@@ -79,6 +79,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   const [isCalificacionModalOpen, setIsCalificacionModalOpen] = useState(false);
   const [isLiveConsultationBannerActive, setIsLiveConsultationBannerActive] = useState(false);
   const [isDesignSystemHover, setIsDesignSystemHover] = useState(false);
+  const [contentWidth, setContentWidth] = useState<1100 | 1200 | 1300>(1200);
   const designSystemHoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const openDesignSystemMenu = () => {
@@ -662,6 +663,37 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       </p>
                     </button>
 
+                    {/* Selector de anchura de contenido (1100 / 1200 / 1300px) excepto Home */}
+                    <div className="w-full p-2.5 rounded-[8px] bg-[#f8fafc] border border-[#e2e8f0] flex flex-col gap-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[12px] font-bold text-black">
+                          Anchura de páginas
+                        </span>
+                        <span className="text-[10px] font-bold text-[#64748b] uppercase">
+                          Sin Home
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {([1100, 1200, 1300] as const).map((w) => {
+                          const active = contentWidth === w;
+                          return (
+                            <button
+                              key={w}
+                              type="button"
+                              onClick={() => setContentWidth(w)}
+                              className={`h-[30px] rounded-[6px] text-[12px] font-bold transition-colors cursor-pointer border ${
+                                active
+                                  ? 'bg-[#d50475] border-[#d50475] text-white'
+                                  : 'bg-white border-[#cbd5e1] text-black hover:border-black'
+                              }`}
+                            >
+                              {w}px
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
                     {/* Opción 4: Ir directamente al Sistema de Diseño */}
                     <button
                       type="button"
@@ -1016,7 +1048,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         )}
 
         {/* Body Content - Ancho unificado sin saltos ni animaciones de crecimiento */}
-        <main className="flex-1 px-4 sm:px-8 pt-[24px] pb-[48px] flex justify-center items-start">
+        <main
+          style={{ '--v1-content-max-width': `${contentWidth}px` } as React.CSSProperties}
+          className="flex-1 px-4 sm:px-8 pt-[24px] pb-[48px] flex justify-center items-start"
+        >
           <div className="w-full max-w-[1200px] mx-auto subtle-fade">
             {currentView === 'home' && (
               <EVR100Home

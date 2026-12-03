@@ -157,7 +157,7 @@ export const SolicitarChat: React.FC<SolicitarChatProps> = ({
   }, [favoriteDoctorIds, filterTab, filterDisponibilidad, filterEspecialidad]);
 
   return (
-    <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-[24px]">
+    <div className="w-full max-w-[var(--v1-content-max-width,1200px)] mx-auto flex flex-col gap-[24px]">
       {/* Page Header matching EVR - 119 */}
       <div className="flex flex-col gap-[8px]">
         <h1 className="text-[32px] sm:text-[36px] font-bold text-black tracking-tight">
