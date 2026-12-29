@@ -149,13 +149,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={() => setSolicitarOpen(!solicitarOpen)}
-            className={`w-full h-[42px] px-[12px] rounded-[10px] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium transition-colors cursor-pointer ${
+            className={`w-full h-[42px] px-[12px] rounded-[10px] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium transition-colors cursor-pointer outline-none ${
               solicitarOpen
-                ? 'bg-[#171717] text-white'
+                ? 'bg-[#e5e5e5]/80 text-[#171717]'
                 : 'bg-[#f5f5f5] hover:bg-[#e5e5e5]/70 text-[#171717]'
             }`}
           >
-            <Plus className={`w-[18px] h-[18px] ${solicitarOpen ? 'text-[#d50475]' : 'text-[#d50475]'}`} />
+            <Plus className="w-[18px] h-[18px] text-[#d50475]" />
             <span>Solicitar</span>
           </button>
 
