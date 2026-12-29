@@ -66,7 +66,7 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
   // Variante 'full' (estándar para tablas de gestión maestras)
   return (
     <div
-      className={`p-4 bg-white border-t border-[#e2e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#64748b] font-[family-name:Helvetica] ${className}`}
+      className={`p-4 bg-white border-t border-[#e5e5e5] rounded-b-[13px] flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#64748b] font-[family-name:Helvetica] ${className}`}
     >
       <span>
         Mostrando de 1 a {visibleCount} de {totalCount} {entityLabel}

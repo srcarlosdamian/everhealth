@@ -631,8 +631,9 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
               Historial de facturas
             </h2>
 
-            <div className="w-full bg-white border border-[#e5e5e5] rounded-[14px] overflow-x-auto">
-              <table className="w-full text-left border-collapse bg-white">
+            <div className="w-full bg-white border border-[#e5e5e5] rounded-[14px] overflow-hidden">
+              <div className="w-full overflow-x-auto">
+                <table className="w-full text-left border-collapse bg-white">
                 <thead>
                   <tr className="bg-white border-b border-[#e2e8f0] text-[12px] font-bold uppercase tracking-wider text-black">
                     <th className="py-3.5 px-4 border-r border-[#e2e8f0]">FECHA</th>
@@ -681,6 +682,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
                   </tr>
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
 

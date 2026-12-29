@@ -213,31 +213,33 @@ export const ModalDocumentos: React.FC<ModalDocumentosProps> = ({ isOpen, onClos
         </div>
 
         {/* TABLA OFICIAL HOMOLOGADA DE DOCUMENTOS (overflow-visible para que el dropdown flote libremente sin scroll) */}
-        <div className="w-full border border-[#e5e5e5] rounded-[14px] overflow-visible">
-          <table className="w-full text-left border-collapse bg-white">
+        <div className="w-full bg-white border border-[#e5e5e5] rounded-[14px] overflow-visible">
+          <table className="w-full text-left border-separate border-spacing-0 bg-transparent">
             <thead>
-              <tr className="bg-white border-b border-[#e2e8f0] text-[11px] font-bold uppercase tracking-wider text-black">
-                <th className="py-2.5 px-3 border-r border-[#e2e8f0]">ARCHIVO ADJUNTO</th>
-                <th className="py-2.5 px-3 border-r border-[#e2e8f0] min-w-[190px]">CATEGORÍA / TIPO</th>
-                <th className="py-2.5 px-3 border-r border-[#e2e8f0]">NOMBRE *</th>
-                <th className="py-2.5 px-3 border-r border-[#e2e8f0] whitespace-nowrap">FECHA</th>
-                <th className="py-2.5 px-3 text-right w-[76px]">ACCIONES</th>
+              <tr className="bg-transparent text-[11px] font-bold uppercase tracking-wider text-black">
+                <th className="py-2.5 px-3 border-b border-r border-[#e5e5e5] first:rounded-tl-[13px]">ARCHIVO ADJUNTO</th>
+                <th className="py-2.5 px-3 border-b border-r border-[#e5e5e5] min-w-[180px]">CATEGORÍA / TIPO</th>
+                <th className="py-2.5 px-3 border-b border-r border-[#e5e5e5] min-w-[210px]">NOMBRE *</th>
+                <th className="py-2.5 px-3 border-b border-r border-[#e5e5e5] whitespace-nowrap">FECHA</th>
+                <th className="py-2.5 px-3 border-b border-[#e5e5e5] text-right w-[76px] last:rounded-tr-[13px]">ACCIONES</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e2e8f0] text-[13px] text-black">
+            <tbody className="text-[13px] text-black">
               {filteredDocs.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-10 text-center text-[#64748b]">
+                  <td colSpan={5} className="py-10 text-center text-[#64748b] rounded-b-[13px]">
                     No se encontraron documentos registrados.
                   </td>
                 </tr>
               ) : (
                 filteredDocs.map((doc, idx) => {
                   const isLastRow = idx >= 2;
+                  const isBottomRow = idx === filteredDocs.length - 1;
+                  const rowBorderBottom = isBottomRow ? '' : 'border-b border-[#e5e5e5]';
                   return (
                     <tr key={doc.id} className="hover:bg-[#f8fafc] transition-colors">
                       {/* Archivo adjunto */}
-                      <td className="py-2 px-3 border-r border-[#e2e8f0]">
+                      <td className={`py-2 px-3 border-r border-[#e5e5e5] ${rowBorderBottom} ${isBottomRow ? 'rounded-bl-[13px]' : ''}`}>
                         <div className="flex items-center gap-2">
                           <FileText className="w-4 h-4 text-[#64748b] shrink-0" />
                           <span className="font-semibold text-black truncate max-w-[150px] text-[12px]">
@@ -247,7 +249,7 @@ export const ModalDocumentos: React.FC<ModalDocumentosProps> = ({ isOpen, onClos
                       </td>
 
                       {/* Dropdown de Categoría oficial de 7 tipos */}
-                      <td className="py-1.5 px-2.5 border-r border-[#e2e8f0] relative overflow-visible">
+                      <td className={`py-1.5 px-2.5 border-r border-[#e5e5e5] ${rowBorderBottom} relative overflow-visible`}>
                         <Dropdown
                           size="sm"
                           options={CATEGORY_OPTIONS}
@@ -264,7 +266,7 @@ export const ModalDocumentos: React.FC<ModalDocumentosProps> = ({ isOpen, onClos
                       </td>
 
                       {/* Nombre descriptivo editable compacto */}
-                      <td className="py-1.5 px-2.5 border-r border-[#e2e8f0]">
+                      <td className={`py-1.5 px-2.5 border-r border-[#e5e5e5] ${rowBorderBottom}`}>
                         <input
                           type="text"
                           value={doc.name}
@@ -280,12 +282,12 @@ export const ModalDocumentos: React.FC<ModalDocumentosProps> = ({ isOpen, onClos
                       </td>
 
                       {/* Fecha */}
-                      <td className="py-2 px-3 border-r border-[#e2e8f0] text-[#64748b] whitespace-nowrap text-[12px]">
+                      <td className={`py-2 px-3 border-r border-[#e5e5e5] ${rowBorderBottom} text-[#64748b] whitespace-nowrap text-[12px]`}>
                         {doc.date}
                       </td>
 
                       {/* Acciones */}
-                      <td className="py-3 px-3 text-right whitespace-nowrap">
+                      <td className={`py-3 px-3 ${rowBorderBottom} text-right whitespace-nowrap ${isBottomRow ? 'rounded-br-[13px]' : ''}`}>
                         <div className="flex items-center justify-end gap-1">
                           <button
                             type="button"

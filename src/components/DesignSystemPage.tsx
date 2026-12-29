@@ -2408,7 +2408,8 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
                   usedIn={['Familiares', 'Mascotas', 'ModalDocumentos']}
                   description="Estructura reticular unificada para todas las vistas de gestión: contenedor plano sin redondear (rounded-none), cabecera blanca con títulos en mayúsculas negras (font-bold text-black uppercase), divisores de columna (border-r border-[#e2e8f0]) y filas con hover (#fafafa)."
                 >
-                  <div className="w-full bg-white border border-[#e2e8f0] rounded-none shadow-none overflow-x-auto">
+                  <div className="w-full bg-white border border-[#e5e5e5] rounded-[14px] shadow-none overflow-hidden">
+                    <div className="w-full overflow-x-auto">
                     <table className="w-full text-left border-collapse bg-white">
                       <thead>
                         <tr className="bg-white border-b border-[#e2e8f0] text-[11px] sm:text-[12px] font-bold uppercase tracking-wider text-black">
@@ -2486,6 +2487,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
                         </tr>
                       </tbody>
                     </table>
+                    </div>
                   </div>
                 </StageBlock>
               </div>
