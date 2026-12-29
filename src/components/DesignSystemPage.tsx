@@ -1855,12 +1855,12 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
                         items={[
                           {
                             id: 'video',
-                            label: 'VIDEOCONSULTA',
+                            label: 'Videoconsulta',
                             icon: <Video className="w-5 h-5" />,
                           },
                           {
                             id: 'chat',
-                            label: 'CHAT MÉDICO',
+                            label: 'Chat médico',
                             icon: <MessageSquare className="w-5 h-5" />,
                           },
                         ]}
@@ -2249,13 +2249,13 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
                             items={[
                               {
                                 id: 'video',
-                                label: 'VIDEOCONSULTA',
+                                label: 'Videoconsulta',
                                 icon: <Video className="w-5 h-5" />,
                                 onClick: () => setDemoCitaMenuOpen(false),
                               },
                               {
                                 id: 'chat',
-                                label: 'CHAT MÉDICO',
+                                label: 'Chat médico',
                                 icon: <MessageSquare className="w-5 h-5" />,
                                 onClick: () => setDemoCitaMenuOpen(false),
                               },

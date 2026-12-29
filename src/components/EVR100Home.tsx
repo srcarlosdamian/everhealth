@@ -181,7 +181,7 @@ export const EVR100Home: React.FC<EVR100HomeProps> = ({
                 items={[
                   {
                     id: 'video',
-                    label: 'VIDEOCONSULTA',
+                    label: 'Videoconsulta',
                     icon: <Video className="w-[20px] h-[20px]" />,
                     onClick: () => {
                       setSolicitaDropdownOpen(false);
@@ -190,7 +190,7 @@ export const EVR100Home: React.FC<EVR100HomeProps> = ({
                   },
                   {
                     id: 'chat',
-                    label: 'CHAT MÉDICO',
+                    label: 'Chat médico',
                     icon: <MessageSquare className="w-[20px] h-[20px]" />,
                     onClick: () => {
                       setSolicitaDropdownOpen(false);

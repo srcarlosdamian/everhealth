@@ -82,10 +82,9 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({
       onClick={(e) => e.stopPropagation()}
       className={`${hasPosition ? '' : 'relative'} ${
         hasWidth ? '' : 'w-[280px]'
-      } bg-white rounded-[10px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-1.5 border border-[#e2e8f0] flex flex-col gap-1 font-[family-name:Helvetica] ${className}`}
+      } bg-white rounded-[12px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-1.5 border border-[#e5e5e5] flex flex-col gap-1 ${className}`}
     >
       {items.map((item) => {
-        const isSpecial = variant === 'solicitar-cita' || item.isSpecialPrimary;
         const isAddressOrCopyable =
           item.copyable ||
           item.id === 'loc' ||
@@ -97,19 +96,11 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({
           <div className="flex items-center justify-between w-full min-w-0">
             <div className="flex items-center gap-3 min-w-0 flex-1">
               {item.icon && (
-                <span
-                  className={`w-5 h-5 flex items-center justify-center shrink-0 ${
-                    isSpecial ? 'text-[#d50475]' : 'text-[#64748b]'
-                  }`}
-                >
+                <span className="w-5 h-5 flex items-center justify-center shrink-0 text-[#525252]">
                   {item.icon}
                 </span>
               )}
-              <span
-                className={`text-[15px] sm:text-[16px] leading-[24px] font-normal text-black transition-colors whitespace-nowrap ${
-                  isSpecial ? 'uppercase tracking-wide' : 'truncate'
-                }`}
-              >
+              <span className="text-[14px] leading-[22px] font-medium text-[#171717] transition-colors whitespace-nowrap truncate">
                 {item.label}
               </span>
             </div>

@@ -582,7 +582,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         className="w-full px-2 py-2 rounded-[6px] hover:bg-[#f8fafc] flex items-center justify-between text-left transition-colors cursor-pointer"
                       >
                         <div className="flex items-center gap-2.5">
-                          <Palette className="w-4 h-4 text-[#d50475]" />
+                          <Palette className="w-4 h-4 text-[#525252]" />
                           <span className="text-[13px] font-medium text-black">Sistema de Diseño</span>
                         </div>
                         <ArrowRight className="w-3.5 h-3.5 text-[#94a3b8]" />

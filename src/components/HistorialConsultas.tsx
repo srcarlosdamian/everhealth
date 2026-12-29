@@ -335,7 +335,7 @@ export const HistorialConsultas: React.FC<HistorialConsultasProps> = ({
               items={[
                 {
                   id: 'video',
-                  label: 'VIDEOCONSULTA',
+                  label: 'Videoconsulta',
                   icon: <Video className="w-5 h-5" />,
                   onClick: () => {
                     setCrearMenuOpen(false);
@@ -344,7 +344,7 @@ export const HistorialConsultas: React.FC<HistorialConsultasProps> = ({
                 },
                 {
                   id: 'chat',
-                  label: 'CHAT MÉDICO',
+                  label: 'Chat médico',
                   icon: <MessageSquare className="w-5 h-5" />,
                   onClick: () => {
                     setCrearMenuOpen(false);
