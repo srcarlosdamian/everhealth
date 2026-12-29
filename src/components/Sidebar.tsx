@@ -155,7 +155,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 : 'bg-[#f5f5f5] hover:bg-[#e5e5e5]/70 text-[#171717]'
             }`}
           >
-            <Plus className="w-[18px] h-[18px] text-[#d50475]" />
+            <Plus className="w-[18px] h-[18px] text-[#525252]" />
             <span>Solicitar</span>
           </button>
 
@@ -180,7 +180,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }}
                 className="w-full h-[38px] px-[10px] rounded-[8px] hover:bg-[#f5f5f5] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium text-[#171717] text-left transition-colors cursor-pointer"
               >
-                <Video className="w-[16px] h-[16px] text-[#d50475]" />
+                <Video className="w-[16px] h-[16px] text-[#525252]" />
                 <span>Solicitar videoconsulta</span>
               </button>
               <button
