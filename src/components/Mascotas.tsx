@@ -346,10 +346,10 @@ export const Mascotas: React.FC<MascotasProps> = ({ autoOpenAddModal = false }) 
       </div>
 
       {/* Contenedor de datos (Tabla en Desktop / Cards tipo tabla en Mobile) */}
-      <div className="w-full bg-white border border-[#e2e8f0] rounded-none overflow-visible">
+      <div className="w-full bg-white border border-[#e5e5e5] rounded-[14px] overflow-visible">
         {/* VISTA DESKTOP: TABLA COMPLETA (sin espacio extra forzado) */}
         <div className="hidden md:block overflow-x-auto custom-scrollbar-minimal">
-          <table className="w-full text-left border-collapse bg-white">
+          <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-white border-b border-[#e2e8f0] text-[12px] font-bold uppercase tracking-wider text-black">
               <th className="py-3.5 px-4 border-r border-[#e2e8f0]">MASCOTA</th>

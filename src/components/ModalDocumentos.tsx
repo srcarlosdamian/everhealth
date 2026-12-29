@@ -213,7 +213,7 @@ export const ModalDocumentos: React.FC<ModalDocumentosProps> = ({ isOpen, onClos
         </div>
 
         {/* TABLA OFICIAL HOMOLOGADA DE DOCUMENTOS (overflow-visible para que el dropdown flote libremente sin scroll) */}
-        <div className="w-full border border-[#e2e8f0] rounded-none overflow-visible">
+        <div className="w-full border border-[#e5e5e5] rounded-[14px] overflow-visible">
           <table className="w-full text-left border-collapse bg-white">
             <thead>
               <tr className="bg-white border-b border-[#e2e8f0] text-[11px] font-bold uppercase tracking-wider text-black">

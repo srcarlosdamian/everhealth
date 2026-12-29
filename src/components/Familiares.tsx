@@ -282,10 +282,10 @@ export const Familiares: React.FC<FamiliaresProps> = ({ autoOpenAddModal = false
       </div>
 
       {/* Contenedor de datos (Tabla en Desktop / Cards tipo tabla en Mobile) */}
-      <div className="w-full bg-white border border-[#e2e8f0] rounded-none shadow-none overflow-visible">
+      <div className="w-full bg-white border border-[#e5e5e5] rounded-[14px] shadow-none overflow-visible">
         {/* VISTA DESKTOP: TABLA COMPLETA */}
         <div className="hidden md:block overflow-x-auto custom-scrollbar-minimal">
-          <table className="w-full text-left border-collapse bg-white">
+          <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-white border-b border-[#e2e8f0] text-[11px] sm:text-[12px] font-bold uppercase tracking-wider text-black">
               <th className="py-3 px-4 border-r border-[#e2e8f0]">NOMBRE Y APELLIDOS</th>
