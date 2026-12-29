@@ -108,15 +108,9 @@ export const EVR100Home: React.FC<EVR100HomeProps> = ({
   return (
     <div className="w-full max-w-[800px] mx-auto flex flex-col gap-[20px]">
       {/* Title editorial V3 */}
-      <div className="flex flex-col gap-1">
-        <span className="eh-mono text-[11px] font-medium uppercase text-[#525252] flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#d50475]" />
-          PORTAL DEL PACIENTE
-        </span>
-        <h1 className="eh-serif text-[34px] sm:text-[40px] leading-[1.08] font-normal text-[#171717]">
-          Bienvenido, <span className="text-[#d50475]">{displayName}</span>
-        </h1>
-      </div>
+      <h1 className="eh-serif text-[34px] sm:text-[40px] leading-[1.08] font-normal text-[#171717]">
+        Bienvenido, <span className="text-[#d50475]">{displayName}</span>
+      </h1>
 
       {/* Card 1: Empieza tu historial médico (Bloque oscuro neutro con bordes redondeados) */}
       <section className="w-full bg-[#171717] text-white rounded-[14px] p-6 sm:p-[30px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
