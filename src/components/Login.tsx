@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Checkbox } from '../design-system/atoms/Checkbox';
 
 interface LoginProps {
@@ -13,24 +14,21 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onBypassToHome }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Prototype behavior: any info (or even empty) logs in and navigates to Registro - Onboarding
     onLogin(email || 'usuario@everhealth.com');
   };
 
-  const heroSrc = `${import.meta.env.BASE_URL}assets/login-hero.png`;
+  const heroSrc = `${import.meta.env.BASE_URL}assets/v3-login-hero.jpg`;
   const logoSrc = `${import.meta.env.BASE_URL}assets/logo.png`;
 
-  const isFilled = email.trim().length > 0 && password.trim().length > 0;
-
   return (
-    <div className="min-h-screen w-full bg-white flex items-center justify-center">
-      {/* Main container matching EVR - 02 (1550 x 1024 proportions) */}
-      <div className="w-full max-w-[1550px] min-h-screen lg:min-h-[1024px] flex flex-col lg:flex-row items-center justify-center lg:justify-between px-6 sm:px-12 lg:px-[124px] py-10 lg:py-[124px] gap-10 lg:gap-[80px]">
+    <div className="min-h-screen w-full bg-[#f5f5f5] flex items-center justify-center">
+      {/* Estructura V3: 2 columnas limpias sobre fondo gris neutro */}
+      <div className="w-full max-w-[1360px] min-h-screen lg:min-h-[900px] flex flex-col lg:flex-row items-center justify-center px-6 sm:px-12 lg:px-[64px] py-10 lg:py-[64px] gap-8 lg:gap-[48px]">
         
-        {/* Left Image Frame: Atajo secreto al Home al hacer clic, completamente estática, sin hover y sin agrandarse */}
+        {/* Izquierda: Imagen V3 limpia con bordes más redondeados */}
         <div
           onClick={onBypassToHome}
-          className="w-full max-w-[722px] lg:w-[722px] h-[420px] sm:h-[580px] lg:h-[776px] shrink-0 overflow-hidden bg-[#f8fafc] select-none"
+          className="w-full max-w-[660px] lg:w-[640px] h-[380px] sm:h-[520px] lg:h-[700px] shrink-0 rounded-[16px] overflow-hidden cursor-pointer select-none"
         >
           <img
             src={heroSrc}
@@ -39,34 +37,35 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onBypassToHome }) => {
           />
         </div>
 
-        {/* Right Login Form Frame (Frame 5: 500 x 653, internal padding 24px -> 452px content width) */}
-        <div className="w-full max-w-[500px] lg:w-[500px] p-[24px] flex flex-col shrink-0">
-          {/* Logo (image 1: 293 x 61) */}
+        {/* Derecha: Tarjeta blanca minimalista editorial (grises neutros + rosa + negro) */}
+        <div className="w-full max-w-[500px] lg:w-[500px] bg-white rounded-[16px] p-6 sm:p-11 flex flex-col shrink-0">
+          {/* Logo original */}
           <div className="mb-[32px]">
             <img
               src={logoSrc}
               alt="EVER HEALTH"
-              className="w-[293px] h-[61px] object-contain object-left"
+              className="w-[230px] sm:w-[260px] h-auto object-contain object-left"
             />
           </div>
 
-          {/* Frame 8: Heading Group */}
-          <div className="flex flex-col gap-[8px] mb-[32px]">
-            <span className="text-[14px] leading-[20px] font-bold tracking-[0px] text-black uppercase">
+          {/* Heading Group editorial */}
+          <div className="flex flex-col gap-[10px] mb-[30px]">
+            <span className="eh-mono text-[11px] font-medium uppercase text-[#525252] flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#d50475]" />
               INICIA SESIÓN
             </span>
-            <h1 className="text-[36px] leading-[40px] font-bold tracking-[0px] text-black">
-              Te damos la bienvenida a tu portal de salud
+            <h1 className="eh-serif text-[36px] sm:text-[42px] leading-[1.08] font-normal text-[#171717]">
+              Te damos la bienvenida a tu{' '}
+              <span className="text-[#d50475]">portal de salud</span>
             </h1>
           </div>
 
           {/* Login Form */}
           <form onSubmit={handleSubmit} className="flex flex-col">
-            {/* Frame 3: Correo (height 76px) */}
-            <div className="flex flex-col gap-[4px] mb-[32px]">
+            <div className="flex flex-col gap-[6px] mb-[20px]">
               <label
                 htmlFor="correo"
-                className="text-[16px] leading-[24px] font-normal text-black"
+                className="text-[13px] font-medium text-[#171717]"
               >
                 Correo
               </label>
@@ -76,15 +75,14 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onBypassToHome }) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Ingresa tu correo"
-                className="w-full h-[48px] px-[14px] bg-white border border-[#cbd5e1] rounded-[6px] text-[16px] leading-[24px] text-black placeholder:text-[#64748b] focus:outline-none focus:border-[#d50475] focus:ring-1 focus:ring-[#d50475] transition-colors"
+                className="w-full h-[48px] px-4 bg-[#f5f5f5] border-0 rounded-[10px] text-[14px] text-[#171717] placeholder:text-[#737373] focus:outline-none focus:ring-1 focus:ring-[#171717] focus:bg-white transition-all"
               />
             </div>
 
-            {/* Frame 4: Contraseña (height 76px) */}
-            <div className="flex flex-col gap-[4px] mb-[32px]">
+            <div className="flex flex-col gap-[6px] mb-[20px]">
               <label
                 htmlFor="password"
-                className="text-[16px] leading-[24px] font-normal text-black"
+                className="text-[13px] font-medium text-[#171717]"
               >
                 Contraseña
               </label>
@@ -94,45 +92,39 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onBypassToHome }) => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Ingresa tu contraseña"
-                className="w-full h-[48px] px-[14px] bg-white border border-[#cbd5e1] rounded-[6px] text-[16px] leading-[24px] text-black placeholder:text-[#64748b] focus:outline-none focus:border-[#d50475] focus:ring-1 focus:ring-[#d50475] transition-colors"
+                className="w-full h-[48px] px-4 bg-[#f5f5f5] border-0 rounded-[10px] text-[14px] text-[#171717] placeholder:text-[#737373] focus:outline-none focus:ring-1 focus:ring-[#171717] focus:bg-white transition-all"
               />
             </div>
 
-            {/* Frame 7: Checkbox Recuerdame homologado neutral */}
-            <div className="flex items-center mb-[32px] h-[24px]">
+            <div className="flex items-center mb-[24px] h-[24px]">
               <Checkbox
                 checked={rememberMe}
                 onChange={setRememberMe}
                 size="md"
-                label={<span className="text-[16px] leading-[24px] font-normal text-black">Recuerdame</span>}
+                label={<span className="text-[14px] leading-[20px] font-normal text-[#525252]">Recuerdame</span>}
               />
             </div>
 
-            {/* Button: Iniciar sesión (452 x 48, Pink/Pink-700 when filled, gray #cbd5e1 when empty) */}
             <button
               type="submit"
-              className={`w-full h-[48px] text-[16px] leading-[24px] font-bold rounded-[8px] transition-colors flex items-center justify-center mb-[32px] cursor-pointer ${
-                isFilled
-                  ? 'bg-[#d50475] hover:bg-[#b80364] active:bg-[#9d174d] text-white'
-                  : 'bg-[#cbd5e1] hover:bg-[#94a3b8] text-white'
-              }`}
+              className="w-full h-[48px] text-[14px] font-semibold rounded-[10px] bg-[#171717] hover:bg-[#262626] text-white transition-colors flex items-center justify-center gap-2 mb-[24px] cursor-pointer"
             >
-              Iniciar sesión
+              <span>Iniciar sesión</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
 
-            {/* Frame 9: Footer Links (height 20px, gap 16px) */}
-            <div className="flex items-center gap-[16px] h-[20px]">
+            <div className="flex items-center gap-[18px] h-[20px]">
               <button
                 type="button"
                 onClick={() => onLogin(email || 'usuario@everhealth.com')}
-                className="text-[14px] leading-[20px] font-bold text-black hover:text-[#d50475] transition-colors"
+                className="text-[13px] leading-[20px] font-medium text-[#171717] hover:text-[#d50475] transition-colors cursor-pointer"
               >
                 Recuperar contraseña
               </button>
               <button
                 type="button"
                 onClick={() => onLogin(email || 'usuario@everhealth.com')}
-                className="text-[14px] leading-[20px] font-bold text-black hover:text-[#d50475] transition-colors"
+                className="text-[13px] leading-[20px] font-medium text-[#171717] hover:text-[#d50475] transition-colors cursor-pointer"
               >
                 Aviso privacidad
               </button>

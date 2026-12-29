@@ -53,14 +53,14 @@ export const Button: React.FC<ButtonProps> = ({
     // Si es primario bloqueado (ej. formulario con campos obligatorios vacíos)
     if (variant === 'primary-blocked' || (isInactive && (variant === 'primary' || variant === 'modal-primary'))) {
       return isSmall
-        ? 'h-[32px] px-3 rounded-[6px] bg-[#cbd5e1] text-[#475569] text-[11px] sm:text-[12px] font-bold uppercase cursor-pointer shadow-none select-none'
-        : 'h-[40px] px-5 rounded-[8px] bg-[#cbd5e1] text-[#475569] text-[13px] font-bold uppercase cursor-pointer shadow-none select-none';
+        ? 'h-[34px] px-3.5 rounded-[8px] bg-[#d4d4d4] text-[#525252] text-[12px] font-semibold uppercase cursor-pointer shadow-none select-none'
+        : 'h-[42px] px-5 rounded-[10px] bg-[#d4d4d4] text-[#525252] text-[13px] font-semibold uppercase cursor-pointer shadow-none select-none';
     }
 
     if (isInactive) {
       return isSmall
-        ? 'h-[32px] px-3 rounded-[6px] border border-[#cbd5e1] bg-transparent text-[#94a3b8] text-[11px] sm:text-[12px] font-bold uppercase cursor-not-allowed'
-        : 'h-[40px] px-5 rounded-[8px] border border-[#cbd5e1] bg-transparent text-[#94a3b8] text-[13px] font-bold uppercase cursor-not-allowed';
+        ? 'h-[34px] px-3.5 rounded-[8px] border border-[#d4d4d4] bg-transparent text-[#a3a3a3] text-[12px] font-semibold uppercase cursor-not-allowed'
+        : 'h-[42px] px-5 rounded-[10px] border border-[#d4d4d4] bg-transparent text-[#a3a3a3] text-[13px] font-semibold uppercase cursor-not-allowed';
     }
 
     switch (variant) {
@@ -69,37 +69,37 @@ export const Button: React.FC<ButtonProps> = ({
       case 'pill-primary':
       case 'modal-primary':
         return isSmall
-          ? 'h-[32px] px-3 rounded-[6px] bg-[#d50475] hover:bg-[#b80364] active:bg-[#9d174d] text-white text-[11px] sm:text-[12px] font-bold uppercase border border-transparent shadow-2xs'
-          : 'h-[40px] px-5 rounded-[8px] bg-[#d50475] hover:bg-[#b80364] active:bg-[#9d174d] text-white text-[13px] font-bold uppercase border border-transparent shadow-xs';
+          ? 'h-[34px] px-3.5 rounded-[8px] bg-[#d50475] hover:bg-[#b80364] active:bg-[#9d174d] text-white text-[12px] font-semibold uppercase border border-transparent'
+          : 'h-[42px] px-5 rounded-[10px] bg-[#d50475] hover:bg-[#b80364] active:bg-[#9d174d] text-white text-[13px] font-semibold uppercase border border-transparent';
       case 'secondary':
       case 'consulta-secondary':
         return isSmall
-          ? 'h-[32px] px-3 rounded-[6px] border border-[#fbcfe8] hover:border-[#d50475] bg-white hover:bg-[#f8fafc] text-[#d50475] text-[11px] sm:text-[12px] font-bold uppercase transition-colors'
-          : 'h-[40px] px-5 rounded-[8px] border border-[#fbcfe8] hover:border-[#d50475] bg-white hover:bg-[#f8fafc] text-[#d50475] text-[13px] font-bold uppercase transition-colors';
+          ? 'h-[34px] px-3.5 rounded-[8px] bg-[#f5f5f5] hover:bg-[#171717] hover:text-white text-[#171717] text-[12px] font-semibold uppercase transition-colors'
+          : 'h-[42px] px-5 rounded-[10px] bg-[#f5f5f5] hover:bg-[#171717] hover:text-white text-[#171717] text-[13px] font-semibold uppercase transition-colors';
       case 'outline':
       case 'consulta-outline':
       case 'pill-outline':
       case 'pill-purple':
       case 'modal-outline':
         return isSmall
-          ? 'h-[32px] px-3 rounded-[6px] border border-[#cbd5e1] hover:border-[#475569] active:border-black bg-white hover:bg-[#f8fafc] text-black text-[11px] sm:text-[12px] font-bold uppercase'
-          : 'h-[40px] px-5 rounded-[8px] border border-[#cbd5e1] hover:border-[#475569] active:border-black bg-white hover:bg-[#f8fafc] text-black text-[13px] font-bold uppercase';
+          ? 'h-[34px] px-3.5 rounded-[8px] border border-[#d4d4d4] hover:border-[#171717] bg-white hover:bg-[#fafafa] text-[#171717] text-[12px] font-semibold uppercase'
+          : 'h-[42px] px-5 rounded-[10px] border border-[#d4d4d4] hover:border-[#171717] bg-white hover:bg-[#fafafa] text-[#171717] text-[13px] font-semibold uppercase';
       case 'destructive':
         return isSmall
-          ? 'h-[32px] px-3 rounded-[6px] bg-[#ef4444] hover:bg-[#dc2626] text-white text-[11px] sm:text-[12px] font-bold uppercase shadow-2xs'
-          : 'h-[40px] px-5 rounded-[8px] bg-[#ef4444] hover:bg-[#dc2626] text-white text-[13px] font-bold uppercase shadow-xs';
+          ? 'h-[34px] px-3.5 rounded-[8px] bg-[#dc2626] hover:bg-[#b91c1c] text-white text-[12px] font-semibold uppercase'
+          : 'h-[42px] px-5 rounded-[10px] bg-[#dc2626] hover:bg-[#b91c1c] text-white text-[13px] font-semibold uppercase';
       case 'consulta-inactive':
         return isSmall
-          ? 'h-[32px] px-3 rounded-[6px] border border-[#cbd5e1] bg-transparent text-[#94a3b8] text-[11px] sm:text-[12px] font-bold uppercase cursor-not-allowed'
-          : 'h-[40px] px-5 rounded-[8px] border border-[#cbd5e1] bg-transparent text-[#94a3b8] text-[13px] font-bold uppercase cursor-not-allowed';
+          ? 'h-[34px] px-3.5 rounded-[8px] border border-[#d4d4d4] bg-transparent text-[#a3a3a3] text-[12px] font-semibold uppercase cursor-not-allowed'
+          : 'h-[42px] px-5 rounded-[10px] border border-[#d4d4d4] bg-transparent text-[#a3a3a3] text-[13px] font-semibold uppercase cursor-not-allowed';
       case 'ghost':
         return isSmall
-          ? 'h-[28px] px-2.5 rounded-[6px] bg-transparent hover:bg-[#f1f5f9] text-black text-[11px] sm:text-[12px] font-bold uppercase border-0'
-          : 'px-2.5 py-1.5 rounded-[6px] bg-transparent hover:bg-[#f1f5f9] text-black text-[13px] font-medium border-0';
+          ? 'h-[30px] px-2.5 rounded-[8px] bg-transparent hover:bg-[#f5f5f5] text-[#171717] text-[12px] font-semibold uppercase border-0'
+          : 'px-3 py-1.5 rounded-[8px] bg-transparent hover:bg-[#f5f5f5] text-[#171717] text-[13px] font-medium border-0';
       default:
         return isSmall
-          ? 'h-[32px] px-3 rounded-[6px] bg-[#d50475] text-white text-[11px] sm:text-[12px] font-bold uppercase'
-          : 'h-[40px] px-5 rounded-[8px] bg-[#d50475] text-white text-[13px] font-bold uppercase';
+          ? 'h-[34px] px-3.5 rounded-[8px] bg-[#d50475] text-white text-[12px] font-semibold uppercase'
+          : 'h-[42px] px-5 rounded-[10px] bg-[#d50475] text-white text-[13px] font-semibold uppercase';
     }
   };
 

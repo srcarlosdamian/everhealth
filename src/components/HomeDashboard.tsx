@@ -79,9 +79,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   const [isCalificacionModalOpen, setIsCalificacionModalOpen] = useState(false);
   const [isLiveConsultationBannerActive, setIsLiveConsultationBannerActive] = useState(false);
   const [isDesignSystemHover, setIsDesignSystemHover] = useState(false);
-  const [homeWidth, setHomeWidth] = useState<800 | 1100 | 1200 | 1300>(800);
-  const [contentWidth, setContentWidth] = useState<800 | 1100 | 1200 | 1300>(1200);
-  const activeWidth = currentView === 'home' ? homeWidth : contentWidth;
   const designSystemMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -220,7 +217,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   }
 
   return (
-    <div className="min-h-screen w-full bg-white flex flex-col lg:flex-row">
+    <div className="min-h-screen w-full bg-[#f5f5f5] flex flex-col lg:flex-row">
       {/* Sidebar with EVR-121 */}
       <Sidebar
         currentView={currentView}
@@ -626,7 +623,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                         </span>
                       </button>
 
-                      <button
+                    <button
                         type="button"
                         onClick={() => {
                           setIsDesignSystemHover(false);
@@ -635,80 +632,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                           setVideoReason('Primera consulta - Test');
                           setIsVideoConsultaActivaOpen(true);
                         }}
-                        className="w-full px-2 py-2 rounded-[6px] hover:bg-[#f8fafc] flex items-center justify-between text-left transition-colors cursor-pointer"
+                        className="w-full px-2 py-2 rounded-[8px] hover:bg-[#f5f5f5] flex items-center justify-between text-left transition-colors cursor-pointer"
                       >
                         <div className="flex items-center gap-2.5">
-                          <Video className="w-4 h-4 text-[#64748b]" />
-                          <span className="text-[13px] font-medium text-black">Videoconsulta (Meet)</span>
+                          <Video className="w-4 h-4 text-[#525252]" />
+                          <span className="text-[13px] font-medium text-[#171717]">Videoconsulta (Meet)</span>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#94a3b8]" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#a3a3a3]" />
                       </button>
-                    </div>
-
-                    <div className="border-t border-[#f1f5f9]" />
-
-                    {/* 2. Anchura de páginas (Home defecto 800px, resto defecto 1200px) */}
-                    <div className="flex flex-col gap-1.5 px-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-                          {currentView === 'home' ? 'Anchura Home' : 'Anchura páginas'}
-                        </span>
-                        <span className="text-[10px] font-bold text-black">{activeWidth}px</span>
-                      </div>
-                      <div className="grid grid-cols-4 gap-1.5">
-                        {([800, 1100, 1200, 1300] as const).map((w) => {
-                          const active = activeWidth === w;
-                          return (
-                            <button
-                              key={w}
-                              type="button"
-                              onClick={() => {
-                                if (currentView === 'home') setHomeWidth(w);
-                                else setContentWidth(w);
-                              }}
-                              className={`h-[30px] rounded-[6px] text-[12px] font-bold transition-colors cursor-pointer border ${
-                                active
-                                  ? 'bg-[#d50475] border-[#d50475] text-white'
-                                  : 'bg-white border-[#e2e8f0] text-black hover:border-black'
-                              }`}
-                            >
-                              {w}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="border-t border-[#f1f5f9]" />
-
-                    {/* 3. Versiones del portal */}
-                    <div className="flex flex-col gap-1.5 px-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-                        Versiones
-                      </span>
-                      <div className="grid grid-cols-4 gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setIsDesignSystemHover(false)}
-                          className="h-[30px] rounded-[6px] text-[12px] font-bold bg-[#d50475] border border-[#d50475] text-white cursor-pointer"
-                          title="Versión 1 (Actual)"
-                        >
-                          V1
-                        </button>
-                        {(['v2', 'v3', 'v4'] as const).map((v) => (
-                          <button
-                            key={v}
-                            type="button"
-                            onClick={() => {
-                              window.location.href = `${import.meta.env.BASE_URL}${v}`;
-                            }}
-                            className="h-[30px] rounded-[6px] text-[12px] font-bold bg-white border border-[#e2e8f0] text-black hover:border-black transition-colors cursor-pointer uppercase"
-                            title={`Ir a ${v.toUpperCase()}`}
-                          >
-                            {v}
-                          </button>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 )}
@@ -1044,19 +975,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         )}
 
         {/* Body Content - Ancho unificado sin saltos ni animaciones de crecimiento */}
-        <main
-          style={
-            {
-              '--v1-content-max-width': `${contentWidth}px`,
-              '--v1-home-max-width': `${homeWidth}px`,
-            } as React.CSSProperties
-          }
-          className="flex-1 px-4 sm:px-8 pt-[24px] pb-[48px] flex justify-center items-start min-w-0"
-        >
-          <div
-            style={{ maxWidth: `${activeWidth}px` }}
-            className="w-full mx-auto subtle-fade"
-          >
+        <main className="flex-1 px-4 sm:px-8 pt-[24px] pb-[48px] flex justify-center items-start min-w-0">
+          <div className="w-full max-w-[1200px] mx-auto subtle-fade">
             {currentView === 'home' && (
               <EVR100Home
                 userName={userName}

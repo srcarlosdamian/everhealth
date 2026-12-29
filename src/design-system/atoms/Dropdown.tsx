@@ -80,14 +80,14 @@ export const Dropdown: React.FC<DropdownProps> = ({
         onClick={() => !disabled && setIsOpen(!isOpen)}
         className={`w-full ${
           size === 'sm'
-            ? 'h-[38px] px-3.5 text-[13px] rounded-[8px]'
-            : 'h-[44px] px-4 text-[15px] rounded-[8px]'
+            ? 'h-[40px] px-3.5 text-[13px] rounded-[10px]'
+            : 'h-[46px] px-4 text-[14px] rounded-[10px]'
         } bg-white border text-left flex items-center justify-between transition-colors select-none cursor-pointer ${
-          disabled ? 'opacity-60 cursor-not-allowed bg-[#f8fafc]' : ''
+          disabled ? 'opacity-60 cursor-not-allowed bg-[#f5f5f5]' : ''
         } ${
           isOpen
-            ? 'border-black ring-1 ring-black shadow-xs'
-            : 'border-[#cbd5e1] hover:border-[#475569]'
+            ? 'border-[#171717] ring-1 ring-[#171717]'
+            : 'border-[#e5e5e5] hover:border-[#737373]'
         }`}
       >
         <div className="flex items-center gap-2 truncate flex-1 min-w-0 pr-2">

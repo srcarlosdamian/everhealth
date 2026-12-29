@@ -45,7 +45,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     .map((p) => p[0]?.toUpperCase())
     .join('') || 'AN';
 
-  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -64,8 +63,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }, [solicitarOpen, userMenuOpen]);
 
   return (
-    <aside className="hidden lg:flex w-[244px] min-h-screen border-r border-[#e2e8f0] p-[16px] flex-col shrink-0 bg-white">
-      {/* Brand Logo - 40px height as requested */}
+    <aside className="hidden lg:flex w-[248px] min-h-screen p-[16px] flex-col shrink-0 bg-white">
+      {/* Brand Logo */}
       <div className="pt-[12px] pb-[24px] px-[4px]">
         <img
           src={logoSrc}
@@ -82,35 +81,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
           type="button"
           onClick={() => setUserMenuOpen(!userMenuOpen)}
           title={displayName}
-          className="w-full h-[40px] px-[10px] rounded-[8px] border border-[#cbd5e1] bg-white hover:bg-[#f8fafc] flex items-center justify-between cursor-pointer transition-colors"
+          className="w-full h-[42px] px-[10px] rounded-[10px] bg-[#f5f5f5] hover:bg-[#e5e5e5]/70 flex items-center justify-between cursor-pointer transition-colors"
         >
           <div className="flex items-center gap-[10px] min-w-0">
-            <span className="w-[28px] h-[24px] rounded-[4px] bg-[#e2e8f0] text-black text-[12px] font-bold flex items-center justify-center shrink-0">
+            <span className="w-[28px] h-[26px] rounded-[6px] bg-[#171717] text-white text-[11px] font-semibold flex items-center justify-center shrink-0">
               {initials}
             </span>
-            <span className="text-[14px] leading-[20px] font-normal text-black truncate">
+            <span className="text-[13px] leading-[20px] font-medium text-[#171717] truncate">
               {displayName}
             </span>
           </div>
           <ChevronDown
-            className={`w-[16px] h-[16px] text-black shrink-0 transition-transform duration-200 ${
+            className={`w-[16px] h-[16px] text-[#525252] shrink-0 transition-transform duration-200 ${
               userMenuOpen ? 'rotate-180' : ''
             }`}
           />
         </button>
 
-        {/* Dropdown Menu sin borde gris, solo sombra - matching media_1793946549334_0f96c0e9.png */}
         {userMenuOpen && (
-          <div className="absolute left-0 top-[calc(100%+6px)] z-50 w-full bg-white rounded-[12px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-[6px] border-0 flex flex-col gap-[2px]">
+          <div className="absolute left-0 top-[calc(100%+6px)] z-50 w-full bg-white rounded-[12px] shadow-[0_14px_36px_rgba(0,0,0,0.12)] p-[6px] border border-[#e5e5e5] flex flex-col gap-[2px]">
             <button
               type="button"
               onClick={() => {
                 setUserMenuOpen(false);
                 onNavigate('mi-perfil');
               }}
-              className="w-full h-[40px] px-[12px] rounded-[6px] hover:bg-[#f1f5f9] flex items-center gap-[12px] text-[14px] leading-[20px] font-normal text-black text-left transition-colors cursor-pointer whitespace-nowrap"
+              className="w-full h-[40px] px-[12px] rounded-[8px] hover:bg-[#f5f5f5] flex items-center gap-[12px] text-[13px] leading-[20px] font-medium text-[#171717] text-left transition-colors cursor-pointer whitespace-nowrap"
             >
-              <SlidersHorizontal className="w-[18px] h-[18px] text-black shrink-0" />
+              <SlidersHorizontal className="w-[17px] h-[17px] text-[#525252] shrink-0" />
               <span>Configuración</span>
             </button>
             <button
@@ -119,9 +117,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 setUserMenuOpen(false);
                 onLogout();
               }}
-              className="w-full h-[40px] px-[12px] rounded-[6px] hover:bg-[#f1f5f9] flex items-center gap-[12px] text-[14px] leading-[20px] font-normal text-black text-left transition-colors cursor-pointer"
+              className="w-full h-[40px] px-[12px] rounded-[8px] hover:bg-[#f5f5f5] flex items-center gap-[12px] text-[13px] leading-[20px] font-medium text-[#171717] hover:text-[#d50475] text-left transition-colors cursor-pointer"
             >
-              <LogOut className="w-[18px] h-[18px] text-black shrink-0" />
+              <LogOut className="w-[17px] h-[17px] shrink-0" />
               <span>Cerrar sesión</span>
             </button>
           </div>
@@ -134,45 +132,44 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className={`w-full h-[40px] px-[12px] rounded-[6px] flex items-center gap-[10px] text-[14px] leading-[20px] font-normal transition-colors cursor-pointer ${
+          className={`w-full h-[42px] px-[12px] rounded-[10px] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium transition-colors cursor-pointer ${
             currentView === 'home'
-              ? 'bg-[#f1f5f9] text-black font-medium'
-              : 'text-black hover:bg-[#f8fafc]'
+              ? 'bg-[#171717] text-white'
+              : 'text-[#525252] hover:bg-[#f5f5f5] hover:text-[#171717]'
           }`}
         >
-          <HomeIcon className="w-[18px] h-[18px] text-black" />
+          <HomeIcon className={`w-[18px] h-[18px] ${currentView === 'home' ? 'text-white' : 'text-[#525252]'}`} />
           <span>Inicio</span>
         </button>
 
-        <hr className="border-[#e2e8f0] my-[6px]" />
+        <hr className="border-[#e5e5e5] my-[6px]" />
 
-        {/* Grupo Solicitar con Dropdown: Chat, Videoconsulta y Biometría Facial */}
+        {/* Grupo Solicitar con Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
             onClick={() => setSolicitarOpen(!solicitarOpen)}
-            className={`w-full h-[40px] px-[12px] rounded-[6px] border flex items-center gap-[10px] text-[14px] leading-[20px] font-normal transition-colors cursor-pointer ${
+            className={`w-full h-[42px] px-[12px] rounded-[10px] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium transition-colors cursor-pointer ${
               solicitarOpen
-                ? 'border-[#cbd5e1] bg-[#f8fafc] text-black font-medium'
-                : 'border-[#cbd5e1] bg-white hover:bg-[#f8fafc] text-black'
+                ? 'bg-[#171717] text-white'
+                : 'bg-[#f5f5f5] hover:bg-[#e5e5e5]/70 text-[#171717]'
             }`}
           >
-            <Plus className="w-[18px] h-[18px] text-black" />
+            <Plus className={`w-[18px] h-[18px] ${solicitarOpen ? 'text-[#d50475]' : 'text-[#d50475]'}`} />
             <span>Solicitar</span>
           </button>
 
-          {/* Dropdown Menu: Solicitar chat, Solicitar videoconsulta, Biometría facial */}
           {solicitarOpen && (
-            <div className="absolute left-0 top-[calc(100%+4px)] z-50 w-full bg-white rounded-[8px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-[4px] flex flex-col gap-[2px]">
+            <div className="absolute left-0 top-[calc(100%+6px)] z-50 w-full bg-white rounded-[12px] shadow-[0_14px_36px_rgba(0,0,0,0.12)] border border-[#e5e5e5] p-[6px] flex flex-col gap-[2px]">
               <button
                 type="button"
                 onClick={() => {
                   setSolicitarOpen(false);
                   onNavigate('solicitar-chat');
                 }}
-                className="w-full h-[36px] px-[10px] rounded-[4px] hover:bg-[#f1f5f9] flex items-center gap-[10px] text-[14px] leading-[20px] font-normal text-black text-left transition-colors cursor-pointer"
+                className="w-full h-[38px] px-[10px] rounded-[8px] hover:bg-[#f5f5f5] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium text-[#171717] text-left transition-colors cursor-pointer"
               >
-                <MessageSquare className="w-[16px] h-[16px] text-black" />
+                <MessageSquare className="w-[16px] h-[16px] text-[#525252]" />
                 <span>Solicitar chat</span>
               </button>
               <button
@@ -181,9 +178,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   setSolicitarOpen(false);
                   onOpenVideoModal();
                 }}
-                className="w-full h-[36px] px-[10px] rounded-[4px] hover:bg-[#f1f5f9] flex items-center gap-[10px] text-[14px] leading-[20px] font-normal text-black text-left transition-colors cursor-pointer"
+                className="w-full h-[38px] px-[10px] rounded-[8px] hover:bg-[#f5f5f5] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium text-[#171717] text-left transition-colors cursor-pointer"
               >
-                <Video className="w-[16px] h-[16px] text-black" />
+                <Video className="w-[16px] h-[16px] text-[#d50475]" />
                 <span>Solicitar videoconsulta</span>
               </button>
               <button
@@ -196,28 +193,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     onNavigate('biometria');
                   }
                 }}
-                className="w-full h-[36px] px-[10px] rounded-[4px] hover:bg-[#f1f5f9] flex items-center gap-[10px] text-[14px] leading-[20px] font-normal text-black text-left transition-colors cursor-pointer"
+                className="w-full h-[38px] px-[10px] rounded-[8px] hover:bg-[#f5f5f5] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium text-[#171717] text-left transition-colors cursor-pointer"
               >
-                <ScanFace className="w-[16px] h-[16px] text-black" />
+                <ScanFace className="w-[16px] h-[16px] text-[#525252]" />
                 <span>Biometría facial</span>
               </button>
             </div>
           )}
         </div>
 
-        <hr className="border-[#e2e8f0] my-[6px]" />
+        <hr className="border-[#e5e5e5] my-[6px]" />
 
         {/* Historial consultas */}
         <button
           type="button"
           onClick={() => onNavigate('historial-consultas')}
-          className={`w-full h-[40px] px-[12px] rounded-[6px] flex items-center gap-[10px] text-[14px] leading-[20px] font-normal transition-colors cursor-pointer ${
+          className={`w-full h-[42px] px-[12px] rounded-[10px] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium transition-colors cursor-pointer ${
             currentView === 'historial-consultas'
-              ? 'bg-[#f1f5f9] text-black font-medium'
-              : 'text-black hover:bg-[#f8fafc]'
+              ? 'bg-[#171717] text-white'
+              : 'text-[#525252] hover:bg-[#f5f5f5] hover:text-[#171717]'
           }`}
         >
-          <FileText className="w-[18px] h-[18px] text-black" />
+          <FileText className={`w-[18px] h-[18px] ${currentView === 'historial-consultas' ? 'text-white' : 'text-[#525252]'}`} />
           <span>Historial consultas</span>
         </button>
 
@@ -225,29 +222,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('historia-clinica')}
-          className={`w-full h-[40px] px-[12px] rounded-[6px] flex items-center gap-[10px] text-[14px] leading-[20px] font-normal transition-colors cursor-pointer ${
+          className={`w-full h-[42px] px-[12px] rounded-[10px] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium transition-colors cursor-pointer ${
             currentView === 'historia-clinica'
-              ? 'bg-[#f1f5f9] text-black font-medium'
-              : 'text-black hover:bg-[#f8fafc]'
+              ? 'bg-[#171717] text-white'
+              : 'text-[#525252] hover:bg-[#f5f5f5] hover:text-[#171717]'
           }`}
         >
-          <FileSpreadsheet className="w-[18px] h-[18px] text-black" />
+          <FileSpreadsheet className={`w-[18px] h-[18px] ${currentView === 'historia-clinica' ? 'text-white' : 'text-[#525252]'}`} />
           <span>Historia clínica</span>
         </button>
 
-        <hr className="border-[#e2e8f0] my-[6px]" />
+        <hr className="border-[#e5e5e5] my-[6px]" />
 
         {/* Familiares */}
         <button
           type="button"
           onClick={() => onNavigate('familiares')}
-          className={`w-full h-[40px] px-[12px] rounded-[6px] flex items-center gap-[10px] text-[14px] leading-[20px] font-normal transition-colors cursor-pointer ${
+          className={`w-full h-[42px] px-[12px] rounded-[10px] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium transition-colors cursor-pointer ${
             currentView === 'familiares'
-              ? 'bg-[#f1f5f9] text-black font-medium'
-              : 'text-black hover:bg-[#f8fafc]'
+              ? 'bg-[#171717] text-white'
+              : 'text-[#525252] hover:bg-[#f5f5f5] hover:text-[#171717]'
           }`}
         >
-          <Users className="w-[18px] h-[18px] text-black" />
+          <Users className={`w-[18px] h-[18px] ${currentView === 'familiares' ? 'text-white' : 'text-[#525252]'}`} />
           <span>Familiares</span>
         </button>
 
@@ -255,13 +252,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('mascotas')}
-          className={`w-full h-[40px] px-[12px] rounded-[6px] flex items-center gap-[10px] text-[14px] leading-[20px] font-normal transition-colors cursor-pointer ${
+          className={`w-full h-[42px] px-[12px] rounded-[10px] flex items-center gap-[10px] text-[13px] leading-[20px] font-medium transition-colors cursor-pointer ${
             currentView === 'mascotas'
-              ? 'bg-[#f1f5f9] text-black font-medium'
-              : 'text-black hover:bg-[#f8fafc]'
+              ? 'bg-[#171717] text-white'
+              : 'text-[#525252] hover:bg-[#f5f5f5] hover:text-[#171717]'
           }`}
         >
-          <PawPrint className="w-[18px] h-[18px] text-black" />
+          <PawPrint className={`w-[18px] h-[18px] ${currentView === 'mascotas' ? 'text-white' : 'text-[#525252]'}`} />
           <span>Mascotas</span>
         </button>
       </nav>

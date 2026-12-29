@@ -6,7 +6,6 @@ import {
   ScanFace,
   Plus,
 } from 'lucide-react';
-import { Button } from '../design-system/atoms/Button';
 import { AvailableDoctorsRow } from '../design-system/molecules/AvailableDoctorsRow';
 import { ActionMenu } from '../design-system/molecules/ActionMenu';
 import { PaginationEvents } from '../design-system/molecules/PaginationEvents';
@@ -89,8 +88,7 @@ export const EVR100Home: React.FC<EVR100HomeProps> = ({
   const solicitaDropdownRef = useRef<HTMLDivElement>(null);
 
   const displayName = userName.trim() || 'Alejandro Navarro';
-  
-  // Close dropdown when clicking outside
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (solicitaDropdownRef.current && !solicitaDropdownRef.current.contains(event.target as Node)) {
@@ -105,82 +103,87 @@ export const EVR100Home: React.FC<EVR100HomeProps> = ({
     };
   }, [solicitaDropdownOpen]);
 
-  // Show only 1 initially, or all 5 (max 5) when "Cargar más" is clicked
   const visibleConsultations = showAll ? CONSULTATIONS.slice(0, 5) : CONSULTATIONS.slice(0, 1);
 
   return (
-    <div className="w-full max-w-[var(--v1-home-max-width,800px)] mx-auto flex flex-col gap-[24px]">
-      {/* Title: Bienvenido Carlos Damián (Helvetica Bold 32px) */}
-      <h1 className="text-[32px] sm:text-[36px] leading-[40px] font-bold text-black tracking-tight">
-        Bienvenido {displayName}
-      </h1>
+    <div className="w-full max-w-[800px] mx-auto flex flex-col gap-[20px]">
+      {/* Title editorial V3 */}
+      <div className="flex flex-col gap-1">
+        <span className="eh-mono text-[11px] font-medium uppercase text-[#525252] flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#d50475]" />
+          PORTAL DEL PACIENTE
+        </span>
+        <h1 className="eh-serif text-[34px] sm:text-[40px] leading-[1.08] font-normal text-[#171717]">
+          Bienvenido, <span className="text-[#d50475]">{displayName}</span>
+        </h1>
+      </div>
 
-      {/* Card 1: Empieza tu historial médico (Sin borde redondeado ni línea exterior) */}
-      <section className="w-full bg-[#f8fafc] p-6 sm:p-[28px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex flex-col gap-[3px] flex-1 min-w-0">
-          <h2 className="text-[20px] leading-[26px] font-bold text-black">
+      {/* Card 1: Empieza tu historial médico (Bloque oscuro neutro con bordes redondeados) */}
+      <section className="w-full bg-[#171717] text-white rounded-[14px] p-6 sm:p-[30px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="flex flex-col gap-[6px] flex-1 min-w-0">
+          <h2 className="eh-serif text-[26px] leading-[1.15] font-normal text-white">
             Empieza tu historial médico
           </h2>
-          <p className="text-[15px] leading-[22px] text-black font-normal truncate">
+          <p className="text-[14px] leading-[22px] text-white/75 font-normal">
             Completa el formulario para conocer tu historial.
           </p>
 
-          <div className="flex flex-col mt-[6px] max-w-[340px]">
-            {/* Progress Bar (10% pink, 90% gray) pegado a la descripción */}
-            <div className="w-full h-[6px] bg-[#e2e8f0] rounded-full overflow-hidden">
+          <div className="flex items-center gap-3 mt-[8px] max-w-[340px]">
+            <div className="flex-1 h-[5px] bg-white/20 rounded-full overflow-hidden">
               <div className="h-full bg-[#d50475] rounded-full w-[10%]" />
             </div>
+            <span className="eh-mono text-[11px] text-white/80">10%</span>
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-[10px] shrink-0 self-center md:self-auto">
-          {/* Único botón: Completa tu perfil médico */}
-          <Button
-            variant="outline"
+        <div className="flex flex-col items-center gap-[10px] shrink-0 self-center md:self-auto w-full md:w-auto">
+          <button
+            type="button"
             onClick={onStartQuestionnaire}
-            className="w-full px-[14px] bg-transparent"
+            className="w-full md:w-auto h-[44px] px-5 rounded-[10px] bg-white hover:bg-[#f5f5f5] text-[#171717] text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <span>COMPLETA TU PERFIL MÉDICO</span>
-            <ChevronRight className="w-4 h-4 text-black shrink-0" />
-          </Button>
+            <span>Completa tu perfil médico</span>
+            <ChevronRight className="w-4 h-4 text-[#171717] shrink-0" />
+          </button>
         </div>
       </section>
 
-      {/* Card 2: Atención inmediata (Sin borde redondeado) */}
-      <section className="w-full bg-white p-4 sm:p-[24px] border border-[#e2e8f0] flex flex-col gap-[16px]">
-        {/* Title and subtitle */}
-        <div className="flex flex-col gap-[2px]">
-          <h2 className="text-[20px] leading-[28px] font-bold text-black">
+      {/* Card 2: Atención inmediata */}
+      <section className="w-full bg-white rounded-[14px] p-5 sm:p-[28px] flex flex-col gap-[18px]">
+        <div className="flex flex-col gap-[4px]">
+          <span className="eh-mono text-[11px] uppercase text-[#525252] flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#d50475]" />
+            ATENCIÓN INMEDIATA
+          </span>
+          <h2 className="eh-serif text-[26px] leading-[1.15] font-normal text-[#171717]">
             Atención inmediata
           </h2>
-          <p className="text-[16px] leading-[24px] text-black font-normal truncate">
+          <p className="text-[14px] leading-[22px] text-[#525252] font-normal">
             Nuestros doctores están en línea y listos para resolver tus dudas de salud en este momento.
           </p>
         </div>
 
-        <div className="w-full border-t border-[#e2e8f0]" />
+        <div className="w-full border-t border-[#e5e5e5]" />
 
-        {/* Bottom row: Doctors available + Action CTA Dropdown Button */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          {/* Doctors available info */}
           <AvailableDoctorsRow />
 
-          {/* Action CTA Dropdown (Visible solo en Desktop / md:flex) */}
+          {/* Action CTA Dropdown (Desktop) */}
           <div className="hidden md:block relative shrink-0" ref={solicitaDropdownRef}>
-            <Button
-              variant="primary"
+            <button
+              type="button"
               onClick={() => setSolicitaDropdownOpen(!solicitaDropdownOpen)}
+              className="h-[44px] px-5 rounded-[10px] bg-[#d50475] hover:bg-[#b80364] text-white text-[13px] font-semibold flex items-center gap-2 transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4 text-white shrink-0" />
-              <span>SOLICITA UNA CITA</span>
-            </Button>
+              <span>Solicita una cita</span>
+            </button>
 
-            {/* Dropdown Menu sin borde gris, solo sombra */}
             {solicitaDropdownOpen && (
               <ActionMenu
                 variant="solicitar-cita"
                 onClose={() => setSolicitaDropdownOpen(false)}
-                className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[225px] w-auto shadow-xl"
+                className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[225px] w-auto shadow-xl rounded-[12px]"
                 items={[
                   {
                     id: 'video',
@@ -206,12 +209,12 @@ export const EVR100Home: React.FC<EVR100HomeProps> = ({
           </div>
         </div>
 
-        {/* Versión Mobile: En vez de un dropdown que se sale, aparecen los tres botones juntos solicitados con iconos neutrales */}
+        {/* Versión Mobile */}
         <div className="flex md:hidden flex-col gap-2 w-full pt-1">
           <button
             type="button"
             onClick={onOpenVideoModal}
-            className="w-full h-[40px] px-3 rounded-[8px] bg-[#d50475] hover:bg-[#b80364] text-white text-[13px] font-bold uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
+            className="w-full h-[44px] px-4 rounded-[10px] bg-[#d50475] hover:bg-[#b80364] text-white text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <Video className="w-4 h-4 text-white shrink-0" />
             <span>Solicitar videoconsulta</span>
@@ -219,9 +222,9 @@ export const EVR100Home: React.FC<EVR100HomeProps> = ({
           <button
             type="button"
             onClick={onOpenChat}
-            className="w-full h-[40px] px-3 rounded-[8px] border border-[#cbd5e1] hover:border-black bg-white text-black text-[13px] font-bold uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full h-[44px] px-4 rounded-[10px] bg-[#171717] text-white text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <MessageSquare className="w-4 h-4 text-[#64748b] shrink-0" />
+            <MessageSquare className="w-4 h-4 text-white shrink-0" />
             <span>Solicitar chat</span>
           </button>
           <button
@@ -229,86 +232,93 @@ export const EVR100Home: React.FC<EVR100HomeProps> = ({
             onClick={() => {
               if (onStartBiometria) onStartBiometria();
             }}
-            className="w-full h-[40px] px-3 rounded-[8px] border border-[#cbd5e1] hover:border-black bg-white text-black text-[13px] font-bold uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full h-[44px] px-4 rounded-[10px] bg-[#f5f5f5] text-[#171717] text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <ScanFace className="w-4 h-4 text-[#64748b] shrink-0" />
+            <ScanFace className="w-4 h-4 text-[#525252] shrink-0" />
             <span>Biometría facial</span>
           </button>
         </div>
       </section>
 
-      {/* Card 3: Escaneo biométrico (Visible solo en Desktop; en Mobile ya está agrupado arriba) */}
-      <section className="hidden md:flex w-full bg-white p-4 sm:p-[24px] border border-[#e2e8f0] flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      {/* Card 3: Escaneo biométrico */}
+      <section className="hidden md:flex w-full bg-white rounded-[14px] p-5 sm:p-[28px] flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex flex-col gap-[4px] min-w-0 flex-1">
-          <h2 className="text-[20px] leading-[28px] font-bold text-black tracking-tight">
+          <h2 className="eh-serif text-[25px] leading-[1.15] font-normal text-[#171717]">
             Escaneo biométrico
           </h2>
-          <p className="text-[16px] leading-[24px] text-black font-normal truncate">
+          <p className="text-[14px] leading-[22px] text-[#525252] font-normal">
             Mide tus signos vitales y pulso en segundos usando la cámara.
           </p>
         </div>
 
-        <Button
-          variant="secondary"
+        <button
+          type="button"
           onClick={() => {
             if (onStartBiometria) onStartBiometria();
           }}
+          className="h-[44px] px-5 rounded-[10px] bg-[#f5f5f5] hover:bg-[#171717] hover:text-white text-[#171717] text-[13px] font-semibold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
         >
           <ScanFace className="w-4 h-4 text-[#d50475] shrink-0" />
-          <span>INICIAR ESCANEO</span>
-        </Button>
+          <span>Iniciar escaneo</span>
+        </button>
       </section>
 
-      {/* Card 4: Próximas consultas (Siempre visible 1 elemento, Cargar más para ver el resto) */}
-      <section className="w-full bg-white p-6 sm:p-[28px] border border-[#e2e8f0] flex flex-col transition-all">
-        {/* Header con título */}
-        <div className="w-full flex items-center justify-between pb-[14px] border-b border-[#e2e8f0]">
-          <h2 className="text-[20px] leading-[28px] font-bold text-black">
+      {/* Card 4: Próximas consultas */}
+      <section className="w-full bg-white rounded-[14px] p-6 sm:p-[28px] flex flex-col transition-all">
+        <div className="w-full flex items-center justify-between pb-[14px] border-b border-[#e5e5e5]">
+          <h2 className="eh-serif text-[25px] leading-[1.15] font-normal text-[#171717]">
             Próximas consultas
           </h2>
         </div>
 
-        {/* Consultations List */}
-        <div className="flex flex-col divide-y divide-[#f1f5f9]">
+        <div className="flex flex-col divide-y divide-[#f5f5f5]">
           {visibleConsultations.map((item) => (
             <div
               key={item.id}
               className="py-[16px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
             >
               <div className="flex flex-col sm:w-[140px] shrink-0">
-                <span className="text-[15px] leading-[22px] font-bold text-black">
+                <span className="text-[15px] leading-[22px] font-semibold text-[#171717]">
                   {item.timeStr}
                 </span>
-                <span className="text-[13px] leading-[18px] text-[#64748b]">
+                <span className="eh-mono text-[11px] uppercase text-[#525252] mt-0.5">
                   {item.timeSub}
                 </span>
               </div>
 
               <div className="flex flex-col flex-1">
-                <span className="text-[15px] leading-[22px] font-bold text-black">
+                <span className="text-[15px] leading-[22px] font-semibold text-[#171717]">
                   {item.title}
                 </span>
-                <span className="text-[13px] leading-[18px] text-[#64748b]">
+                <span className="text-[13px] leading-[18px] text-[#525252]">
                   {item.details}
                 </span>
               </div>
 
               {item.isActive ? (
-                <Button variant="consulta-primary" onClick={onOpenVideoModal}>
-                  <Video className="w-4 h-4 text-white shrink-0" />
-                  <span>ENTRAR A LA SALA</span>
-                </Button>
+                <button
+                  type="button"
+                  onClick={onOpenVideoModal}
+                  className="h-[44px] px-5 rounded-[10px] bg-[#171717] hover:bg-[#262626] text-white text-[13px] font-semibold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+                >
+                  <Video className="w-4 h-4 text-[#d50475] shrink-0" />
+                  <span>Entrar a la sala</span>
+                </button>
               ) : (
-                <Button variant="consulta-inactive" tooltipText="Activo 15 minutos antes de la cita">
-                  <Video className="w-4 h-4 text-[#94a3b8] shrink-0" />
+                <button
+                  type="button"
+                  disabled
+                  title="Activo 15 minutos antes de la cita"
+                  className="h-[44px] px-5 rounded-[10px] bg-[#f5f5f5] text-[#a3a3a3] text-[13px] font-semibold flex items-center gap-2 cursor-not-allowed shrink-0"
+                >
+                  <Video className="w-4 h-4 text-[#a3a3a3] shrink-0" />
                   <span>{item.actionText}</span>
-                </Button>
+                </button>
               )}
             </div>
           ))}
         </div>
 
-        {/* Footer: Event Counter + "Cargar más / Mostrar menos" plain text */}
         <PaginationEvents
           visibleCount={visibleConsultations.length}
           totalCount={CONSULTATIONS.length}

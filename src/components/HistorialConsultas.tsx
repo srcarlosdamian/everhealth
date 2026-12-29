@@ -305,7 +305,7 @@ export const HistorialConsultas: React.FC<HistorialConsultasProps> = ({
   }, [consultas, filterStatus, searchQuery]);
 
   return (
-    <div className="w-full max-w-[var(--v1-content-max-width,1200px)] mx-auto flex flex-col gap-6 font-[family-name:Helvetica] animate-fadeIn">
+    <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-6 animate-fadeIn">
       {/* ================= 1. CABECERA: TÍTULO, SUBTÍTULO & + CREA NUEVA CONSULTA ================= */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
@@ -388,8 +388,8 @@ export const HistorialConsultas: React.FC<HistorialConsultasProps> = ({
         </div>
       </div>
 
-      {/* ================= 3. TABLA / ACORDEÓN (FONDO 100% BLANCO, SIN FONDOS GRISES AL ABRIR) ================= */}
-      <div className="w-full bg-white border border-[#e2e8f0] rounded-none flex flex-col divide-y divide-[#e2e8f0]">
+      {/* ================= 3. TABLA / ACORDEÓN (SUPERFICIE BLANCA REDONDEADA SIN BORDES DUROS) ================= */}
+      <div className="w-full bg-white rounded-[14px] overflow-hidden flex flex-col divide-y divide-[#e5e5e5]">
         {filteredConsultas.length === 0 ? (
           <div className="py-16 text-center text-[#64748b] flex flex-col items-center justify-center gap-2 bg-white">
             <p className="text-[15px] font-bold text-black">No se encontraron consultas</p>

@@ -1,45 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Ever Health Design System Tokens (from Figma) */
-  --base-black: #000000;
+  /* Ever Health Design System — Editorial Neutral + Pink */
+  --base-black: #171717;
   --base-white: #ffffff;
-  --text-dark: #000000;
-  --color-page-subtitle: #000000;
-  --color-text-description: #000000;
+  --text-dark: #171717;
+  --color-page-subtitle: #525252;
+  --color-text-description: #525252;
   --pink-700: #d50475;
   --pink-500: #ff34b2;
   --pink-300: #ff9edf;
   --pink-200: #ffcaef;
-  --bluegray-50: #f8fafc;
-  --bluegray-100: #f1f5f9;
-  --bluegray-200: #e2e8f0;
-  --bluegray-300: #cbd5e1;
-  --bluegray-400: #94a3b8;
-  --bluegray-500: #64748b;
-  --bluegray-600: #475569;
-  --bluegray-700: #334155;
-  --bluegray-900: #0f172a;
+
+  /* Pure Neutral Grays (no warm/brown tint) */
+  --eh-bg: #f5f5f5;
+  --eh-surface: #ffffff;
+  --eh-surface-soft: #fafafa;
+  --eh-ink: #171717;
+  --eh-ink-muted: #525252;
+  --eh-line: #e5e5e5;
+  --eh-line-strong: #d4d4d4;
+
+  --bluegray-50: #fafafa;
+  --bluegray-100: #f5f5f5;
+  --bluegray-200: #e5e5e5;
+  --bluegray-300: #d4d4d4;
+  --bluegray-400: #a3a3a3;
+  --bluegray-500: #737373;
+  --bluegray-600: #525252;
+  --bluegray-700: #404040;
+  --bluegray-900: #171717;
   --green-700: #15803d;
   --red-700: #b91c1c;
 
-  /* Font Family: Exclusivamente Helvetica */
-  --font-sans: 'Helvetica';
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 }
 
-/* ================= SCROLLBAR MINIMALISTA HOMOLOGADO =================
-   Scrollbar estandarizado para toda la aplicación (Ever Health Design System):
-   - Grosor ultra-delgado: 5px (width & height)
-   - Carril/track 100% transparente sin fondos grises toscos
-   - Pulgar/thumb cilíndrico redondeado (border-radius 9999px) en gris suave (#cbd5e1)
-   - Estado hover en gris medio (#94a3b8)
-   - Compatibilidad completa: Firefox (scrollbar-width/color) y navegadores WebKit/Blink
-*/
+/* ================= SCROLLBAR MINIMALISTA ================= */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: #d4d4d4 transparent;
 }
 
 *::-webkit-scrollbar {
@@ -52,17 +58,17 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: #d4d4d4;
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: #94a3b8;
+  background-color: #a3a3a3;
 }
 
 .custom-scrollbar-minimal {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: #d4d4d4 transparent;
 }
 
 .custom-scrollbar-minimal::-webkit-scrollbar {
@@ -75,21 +81,37 @@
 }
 
 .custom-scrollbar-minimal::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: #d4d4d4;
   border-radius: 9999px;
 }
 
 .custom-scrollbar-minimal::-webkit-scrollbar-thumb:hover {
-  background-color: #94a3b8;
+  background-color: #a3a3a3;
 }
 
 body, button, input, textarea, select {
-  font-family: 'Helvetica';
+  font-family: var(--font-sans);
+}
+
+/* Override legacy inline Helvetica class so all V1 components inherit Inter seamlessly */
+.font-\[family-name\:Helvetica\] {
+  font-family: var(--font-sans) !important;
+}
+
+/* Editorial serif headings across the platform */
+h1, .eh-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
+}
+
+.eh-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
 }
 
 body {
-  color: var(--base-black);
-  background-color: var(--base-white);
+  color: var(--eh-ink);
+  background-color: var(--eh-bg);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -122,20 +144,33 @@ body {
 }
 
 .animate-slideInRight {
-  animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes scaleUpModal {
+@keyframes fadeIn {
   from {
-    transform: scale(0.96);
     opacity: 0;
   }
   to {
-    transform: scale(1);
     opacity: 1;
   }
 }
 
+.animate-fadeIn {
+  animation: fadeIn 0.18s ease-out;
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .animate-scaleUp {
-  animation: scaleUpModal 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
