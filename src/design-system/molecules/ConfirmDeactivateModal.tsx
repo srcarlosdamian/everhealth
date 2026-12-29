@@ -38,7 +38,7 @@ export const ConfirmDeactivateModal: React.FC<ConfirmDeactivateModalProps> = ({
     >
       {/* Header alineado con la X y con línea divisoria abajo */}
       <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#f1f5f9]">
-        <h3 className="text-[18px] sm:text-[19px] font-bold text-black tracking-tight leading-snug">
+        <h3 className="text-[18px] sm:text-[19px] font-normal text-black tracking-tight leading-snug">
           {title}
         </h3>
         <button

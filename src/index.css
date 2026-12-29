@@ -101,6 +101,7 @@ body, button, input, textarea, select {
 /* Editorial serif headings across the platform */
 h1, .eh-serif {
   font-family: var(--font-serif);
+  font-weight: 400;
   letter-spacing: -0.025em;
 }
 

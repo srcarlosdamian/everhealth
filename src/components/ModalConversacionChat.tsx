@@ -105,7 +105,7 @@ export const ModalConversacionChat: React.FC<ModalConversacionChatProps> = ({
             </div>
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="text-[16px] font-bold text-black tracking-tight leading-snug truncate">
+                <h3 className="text-[16px] font-normal text-black tracking-tight leading-snug truncate">
                   {doctorName}
                 </h3>
                 <Badge variant="success">Finalizada</Badge>

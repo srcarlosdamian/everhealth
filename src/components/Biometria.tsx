@@ -259,7 +259,7 @@ export const Biometria: React.FC<BiometriaProps> = ({
             <div className="flex flex-col gap-8">
               {/* Encabezado exacto a la estructura del stepper */}
               <div className="flex flex-col gap-1.5">
-                <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-bold text-black tracking-tight">
+                <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-normal text-black tracking-tight">
                   Biometría
                 </h1>
                 <p className="text-[15px] leading-[22px] text-[var(--color-page-subtitle)] font-normal">
@@ -896,7 +896,7 @@ export const Biometria: React.FC<BiometriaProps> = ({
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <h3 className="text-[18px] sm:text-[19px] font-bold text-black leading-snug">
+                      <h3 className="text-[18px] sm:text-[19px] font-normal text-black leading-snug">
                         La medición del flujo sanguíneo no es fiable
                       </h3>
                       <p className="text-[14px] leading-[22px] text-black font-normal">

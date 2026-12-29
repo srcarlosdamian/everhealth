@@ -118,7 +118,7 @@ export const ModalSolicitarChat: React.FC<ModalSolicitarChatProps> = ({
               </span>
               <h2
                 id="chat-confirmado-title"
-                className="text-[20px] sm:text-[22px] font-bold text-black tracking-tight leading-snug mt-1"
+                className="text-[20px] sm:text-[22px] font-normal text-black tracking-tight leading-snug mt-1"
               >
                 Cita confirmada con éxito
               </h2>
@@ -224,7 +224,7 @@ export const ModalSolicitarChat: React.FC<ModalSolicitarChatProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#f1f5f9]">
           <div>
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-black tracking-tight leading-snug">
+            <h2 className="text-[20px] sm:text-[22px] font-normal text-black tracking-tight leading-snug">
               Solicitar chat
             </h2>
             <p className="text-[13px] text-[var(--color-page-subtitle)] mt-0.5 font-normal">

@@ -160,7 +160,7 @@ export const SolicitarChat: React.FC<SolicitarChatProps> = ({
     <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-[24px]">
       {/* Page Header matching EVR - 119 */}
       <div className="flex flex-col gap-[8px]">
-        <h1 className="text-[32px] sm:text-[36px] font-bold text-black tracking-tight">
+        <h1 className="text-[32px] sm:text-[36px] font-normal text-black tracking-tight">
           Solicitar chat
         </h1>
         <p className="text-[14px] leading-[22px] text-[var(--color-page-subtitle)] max-w-[700px] font-normal">

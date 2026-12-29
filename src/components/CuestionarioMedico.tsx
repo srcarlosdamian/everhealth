@@ -87,7 +87,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
         <main className="flex-1 w-full flex items-center justify-center px-4 py-12">
           <div className="w-full max-w-[600px] flex flex-col items-center text-center">
             <CompletionMedalIllustration size={180} className="mb-6" />
-            <h1 className="text-[28px] font-bold text-black mb-2">Cuestionario completado</h1>
+            <h1 className="text-[28px] font-normal text-black mb-2">Cuestionario completado</h1>
             <p className="text-[14px] leading-[22px] text-black max-w-[480px] mb-8 font-normal">
               Gracias por completar tu cuestionario de salud. Mantener tus datos actualizados ayuda a tu equipo médico a conocerte mejor.
             </p>
@@ -134,7 +134,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
         <main className="flex-1 w-full flex items-center justify-center px-4 py-12">
           <div className="w-full max-w-[600px] flex flex-col items-center text-center">
             <CompletionMedalIllustration size={180} className="mb-6" />
-            <h1 className="text-[28px] font-bold text-black mb-2">Información de salud completada</h1>
+            <h1 className="text-[28px] font-normal text-black mb-2">Información de salud completada</h1>
             <p className="text-[14px] leading-[22px] text-black max-w-[500px] mb-8 font-normal">
               Has completado el cuestionario. Esta información ayudará a tu equipo médico a comprender mejor tus antecedentes de salud.
             </p>
@@ -262,7 +262,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
           {step === 1 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <h1 className="text-[28px] font-bold text-black">Datos generales</h1>
+                <h1 className="text-[28px] font-normal text-black">Datos generales</h1>
                 <p className="text-[14px] leading-[22px] text-black font-normal">
                   Registro de medidas antropométricas básicas (peso, altura, índice de masa corporal) y parámetros clínicos opcionales como tensión arterial y análisis de laboratorio.
                 </p>
@@ -352,7 +352,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
           {step === 2 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <h1 className="text-[28px] font-bold text-black">Alergias</h1>
+                <h1 className="text-[28px] font-normal text-black">Alergias</h1>
                 <p className="text-[14px] leading-[22px] text-black font-normal">
                   ¿Tienes alergia a algún medicamento o alimento?
                 </p>
@@ -406,7 +406,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
           {step === 3 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <h1 className="text-[28px] font-bold text-black">Enfermedades</h1>
+                <h1 className="text-[28px] font-normal text-black">Enfermedades</h1>
                 <p className="text-[14px] leading-[22px] text-black font-normal">
                   ¿Tienes o has tenido alguna enfermedad importante?
                 </p>
@@ -466,7 +466,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
           {step === 4 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <h1 className="text-[28px] font-bold text-black">Intervenciones quirúrgicas</h1>
+                <h1 className="text-[28px] font-normal text-black">Intervenciones quirúrgicas</h1>
                 <p className="text-[14px] leading-[22px] text-black font-normal">
                   ¿Te han realizado alguna intervención quirúrgica?
                 </p>
@@ -500,7 +500,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
           {step === 5 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <h1 className="text-[28px] font-bold text-black">Medicamentos</h1>
+                <h1 className="text-[28px] font-normal text-black">Medicamentos</h1>
                 <p className="text-[14px] leading-[22px] text-black font-normal">
                   ¿Tomas algún medicamento de forma habitual?
                 </p>
@@ -534,7 +534,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
           {step === 6 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <h1 className="text-[28px] font-bold text-black">Consumo de sustancias tóxicas</h1>
+                <h1 className="text-[28px] font-normal text-black">Consumo de sustancias tóxicas</h1>
                 <p className="text-[14px] leading-[22px] text-black font-normal">
                   ¿Consumes alcohol, tabaco u otras drogas?
                 </p>
@@ -592,7 +592,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
           {step === 7 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <h1 className="text-[28px] font-bold text-black">Alimentación</h1>
+                <h1 className="text-[28px] font-normal text-black">Alimentación</h1>
                 <p className="text-[14px] leading-[22px] text-black font-normal">
                   ¿Consideras que tienes alguna dificultad relacionada con tu alimentación?
                 </p>
@@ -631,7 +631,7 @@ export const CuestionarioMedico: React.FC<CuestionarioMedicoProps> = ({ onBackTo
           {step === 8 && (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <h1 className="text-[28px] font-bold text-black">Bienestar emocional</h1>
+                <h1 className="text-[28px] font-normal text-black">Bienestar emocional</h1>
                 <p className="text-[14px] leading-[22px] text-black font-normal">
                   ¿Has vivido alguna situación difícil de superar en los últimos dos años?
                 </p>

@@ -51,7 +51,7 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
       <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#f1f5f9]">
         <h3
           id="logout-modal-title"
-          className="text-[18px] sm:text-[19px] font-bold text-black tracking-tight leading-snug"
+          className="text-[18px] sm:text-[19px] font-normal text-black tracking-tight leading-snug"
         >
           {title}
         </h3>

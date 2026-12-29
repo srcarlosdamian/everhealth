@@ -171,7 +171,7 @@ export const ModalDocumentos: React.FC<ModalDocumentosProps> = ({ isOpen, onClos
         {/* Header del Modal */}
         <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#f1f5f9]">
           <div className="flex flex-col">
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-black tracking-tight leading-snug">
+            <h2 className="text-[20px] sm:text-[22px] font-normal text-black tracking-tight leading-snug">
               Documentos - Informes médicos
             </h2>
             <p className="text-[13px] text-[#64748b] mt-0.5">

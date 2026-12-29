@@ -106,7 +106,7 @@ export const MisDocumentosMedicos: React.FC<MisDocumentosMedicosProps> = ({
 
           {/* Title & Subtitle */}
           <div className="flex flex-col gap-1">
-            <h1 className="text-[28px] font-bold text-black">Mis documentos médicos</h1>
+            <h1 className="text-[28px] font-normal text-black">Mis documentos médicos</h1>
             <p className="text-[14px] leading-[22px] text-black font-normal">
               Adjunta informes, resultados y otros documentos para complementar tu historia clínica.
             </p>
@@ -173,7 +173,7 @@ export const MisDocumentosMedicos: React.FC<MisDocumentosMedicosProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-col gap-1">
-              <h3 className="text-[18px] font-bold text-black">
+              <h3 className="text-[18px] font-normal text-black">
                 Subir {categories.find((c) => c.id === activeCategory)?.title}
               </h3>
               <p className="text-[13px] text-[#64748b]">

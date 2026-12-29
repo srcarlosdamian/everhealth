@@ -394,7 +394,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 <div className="fixed left-3 right-3 top-[60px] sm:absolute sm:left-auto sm:right-0 sm:top-[calc(100%+8px)] z-50 sm:w-[320px] max-w-[360px] sm:max-w-none mx-auto sm:mx-0 bg-white rounded-[14px] shadow-[0_16px_40px_rgba(0,0,0,0.14)] p-4 border border-[#e2e8f0] flex flex-col gap-3 animate-fadeIn">
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-[16px] font-bold text-black">Notificaciones</h3>
+                      <h3 className="text-[16px] font-normal text-black">Notificaciones</h3>
                       {notifications.length > 0 && (
                         <button
                           type="button"

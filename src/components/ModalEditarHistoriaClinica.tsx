@@ -137,7 +137,7 @@ export const ModalEditarHistoriaClinica: React.FC<ModalEditarHistoriaClinicaProp
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#d50475]">
               Historia clínica · Completar perfil médico
             </span>
-            <h2 id="modal-editar-historia-title" className="text-[20px] font-bold text-black tracking-tight leading-snug">
+            <h2 id="modal-editar-historia-title" className="text-[20px] font-normal text-black tracking-tight leading-snug">
               {sectionId === 'general' && 'Editar Datos generales'}
               {sectionId === 'alergias' && 'Editar Alergias'}
               {sectionId === 'enfermedades' && 'Editar Enfermedades'}

@@ -357,7 +357,7 @@ export const ChatMedicoActivo: React.FC<ChatMedicoActivoProps> = ({
                 </div>
                 <h3
                   id="confirm-end-chat-title"
-                  className="text-[18px] sm:text-[19px] font-bold text-black tracking-tight leading-snug"
+                  className="text-[18px] sm:text-[19px] font-normal text-black tracking-tight leading-snug"
                 >
                   ¿Deseas finalizar la consulta de chat?
                 </h3>

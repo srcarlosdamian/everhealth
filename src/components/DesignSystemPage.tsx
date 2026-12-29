@@ -130,7 +130,7 @@ const StageBlock: React.FC<StageBlockProps> = ({
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <h2 className="text-[17px] font-bold text-black">{title}</h2>
+            <h2 className="text-[17px] font-normal text-black">{title}</h2>
             <code className="px-2 py-0.5 rounded-[4px] bg-[#f1f5f9] text-[#0f172a] font-mono text-[11px] font-bold border border-[#e2e8f0]">
               {componentTag}
             </code>
@@ -329,7 +329,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
             {activeSection === 'tokens' && (
               <div className="flex flex-col gap-8">
                 <div>
-                  <h1 className="text-[28px] font-bold text-black">1. Tokens de Color & Tipografía</h1>
+                  <h1 className="text-[28px] font-normal text-black">1. Tokens de Color & Tipografía</h1>
                   <p className="text-[14px] text-[var(--color-page-subtitle)] mt-1 font-normal">
                     Única fuente de verdad para colores y tipografía Helvetica en toda la aplicación.
                   </p>
@@ -483,7 +483,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
             {activeSection === 'atomos' && (
               <div className="flex flex-col gap-8">
                 <div>
-                  <h1 className="text-[28px] font-bold text-black">2. Átomos del Sistema</h1>
+                  <h1 className="text-[28px] font-normal text-black">2. Átomos del Sistema</h1>
                   <p className="text-[14px] text-[var(--color-page-subtitle)] mt-1 font-normal">
                     Cada elemento aquí es el componente React real importado desde <code>src/design-system/atoms/</code>, mostrado tal cual es sobre el lienzo sin contenedores adicionales.
                   </p>
@@ -1692,7 +1692,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
             {activeSection === 'inputs' && (
               <div className="flex flex-col gap-8">
                 <div>
-                  <h1 className="text-[28px] font-bold text-black">3. Inputs & Dropdowns Reutilizables</h1>
+                  <h1 className="text-[28px] font-normal text-black">3. Inputs & Dropdowns Reutilizables</h1>
                   <p className="text-[14px] text-[var(--color-page-subtitle)] mt-1 font-normal">
                     Todos los campos comparten altura de 44px, fondo blanco puro (<code>bg-white</code>), título regular negro, texto 16px regular negro, borde de foco oscuro neutro (<code>focus:border-black</code>) y hover neutral sin rosas.
                   </p>
@@ -1830,7 +1830,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
             {activeSection === 'moleculas' && (
               <div className="flex flex-col gap-8">
                 <div>
-                  <h1 className="text-[28px] font-bold text-black">4. Moléculas & Menús Unificados</h1>
+                  <h1 className="text-[28px] font-normal text-black">4. Moléculas & Menús Unificados</h1>
                   <p className="text-[14px] text-[var(--color-page-subtitle)] mt-1 font-normal">
                     Componentes compuestos importados directamente desde <code>src/design-system/molecules/</code> y mostrados sin contenedores envolventes.
                   </p>
@@ -2205,7 +2205,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
             {activeSection === 'organismos' && (
               <div className="flex flex-col gap-8">
                 <div>
-                  <h1 className="text-[28px] font-bold text-black">5. Organismos Ensamblados</h1>
+                  <h1 className="text-[28px] font-normal text-black">5. Organismos Ensamblados</h1>
                   <p className="text-[14px] text-[var(--color-page-subtitle)] mt-1 font-normal">
                     Bloques del Home e Historial de Consultas construidos combinando los átomos y moléculas anteriores.
                   </p>
@@ -2220,7 +2220,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
                 >
                   <section className="w-full bg-white p-6 border border-[#e2e8f0] flex flex-col gap-[16px]">
                     <div className="flex flex-col gap-[2px]">
-                      <h3 className="text-[20px] leading-[28px] font-bold text-black">
+                      <h3 className="text-[20px] leading-[28px] font-normal text-black">
                         Atención inmediata
                       </h3>
                       <p className="text-[16px] leading-[24px] text-black font-normal">
@@ -2495,7 +2495,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
             {activeSection === 'modales' && (
               <div className="flex flex-col gap-8">
                 <div>
-                  <h1 className="text-[28px] font-bold text-black">6. Modales del Sistema</h1>
+                  <h1 className="text-[28px] font-normal text-black">6. Modales del Sistema</h1>
                   <p className="text-[14px] text-[var(--color-page-subtitle)] mt-1 font-normal">
                     Componentes modales y estándares de interacción homologados en toda la aplicación.
                   </p>
@@ -2737,7 +2737,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
               <div className="flex flex-col gap-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h1 className="text-[28px] font-bold text-black">7. Catálogo de Íconos Lucide Nativos</h1>
+                    <h1 className="text-[28px] font-normal text-black">7. Catálogo de Íconos Lucide Nativos</h1>
                     <p className="text-[14px] text-[var(--color-page-subtitle)] mt-1 font-normal">
                       Todos los iconos del sistema usan color neutro <code>#64748b</code> por defecto, excepto el icono <code>PlusCircle</code> del header y los iconos de <code>Solicitar una cita</code>.
                     </p>
@@ -2806,7 +2806,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
             className="w-full max-w-[640px] bg-white rounded-[14px] shadow-[0_20px_60px_rgba(0,0,0,0.2)] p-6 sm:p-7 flex flex-col gap-5 animate-scaleUp cursor-default"
           >
             <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#f1f5f9]">
-              <h2 className="text-[20px] font-bold text-black tracking-tight leading-snug">Añadir familiar</h2>
+              <h2 className="text-[20px] font-normal text-black tracking-tight leading-snug">Añadir familiar</h2>
               <button
                 type="button"
                 onClick={() => setDemoFormModalOpen(false)}

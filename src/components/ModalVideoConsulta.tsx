@@ -73,7 +73,7 @@ export const ModalVideoConsulta: React.FC<ModalVideoConsultaProps> = ({ isOpen, 
               </span>
               <h2
                 id="videoconsulta-confirmada-title"
-                className="text-[20px] sm:text-[22px] font-bold text-black tracking-tight leading-snug mt-1"
+                className="text-[20px] sm:text-[22px] font-normal text-black tracking-tight leading-snug mt-1"
               >
                 Cita confirmada con éxito
               </h2>
@@ -188,7 +188,7 @@ export const ModalVideoConsulta: React.FC<ModalVideoConsultaProps> = ({ isOpen, 
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#f1f5f9]">
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-black tracking-tight leading-snug">
+          <h2 className="text-[20px] sm:text-[22px] font-normal text-black tracking-tight leading-snug">
             Solicita tu video consulta
           </h2>
           <button

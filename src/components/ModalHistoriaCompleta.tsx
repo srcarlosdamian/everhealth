@@ -140,7 +140,7 @@ export const ModalHistoriaCompleta: React.FC<ModalHistoriaCompletaProps> = ({
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#d50475]">
               Historia clínica oficial
             </span>
-            <h2 id="modal-historia-completa-title" className="text-[20px] font-bold text-black tracking-tight leading-snug">
+            <h2 id="modal-historia-completa-title" className="text-[20px] font-normal text-black tracking-tight leading-snug">
               Historia clínica completa
             </h2>
           </div>
@@ -174,7 +174,7 @@ export const ModalHistoriaCompleta: React.FC<ModalHistoriaCompletaProps> = ({
             </div>
 
             <div className="flex flex-col min-w-0">
-              <h3 className="text-[19px] sm:text-[20px] font-bold text-black tracking-tight leading-snug truncate">
+              <h3 className="text-[19px] sm:text-[20px] font-normal text-black tracking-tight leading-snug truncate">
                 {patientName}
               </h3>
               <p className="text-[13.5px] text-[#475569] font-normal mt-0.5 truncate">

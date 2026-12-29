@@ -140,7 +140,7 @@ export const HistoriaClinica: React.FC<HistoriaClinicaProps> = ({
       {/* Encabezado con título y botón de acción superior derecho (sin texto Historial repetido) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-bold text-black tracking-tight">
+          <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-normal text-black tracking-tight">
             Historia clínica
           </h1>
           <p className="text-[14px] leading-[22px] text-[var(--color-page-subtitle)] font-normal">

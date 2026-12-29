@@ -43,7 +43,7 @@ export const ModalCitaConfirmada: React.FC<ModalCitaConfirmadaProps> = ({
       >
         {/* Header alineado con la X y con línea divisoria abajo */}
         <div className="flex items-center justify-between pb-3.5 border-b border-[#f1f5f9]">
-          <h3 className="text-[18px] sm:text-[19px] font-bold text-black tracking-tight leading-snug">
+          <h3 className="text-[18px] sm:text-[19px] font-normal text-black tracking-tight leading-snug">
             ¡Cita confirmada con éxito!
           </h3>
           <button

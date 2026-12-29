@@ -238,7 +238,7 @@ export const Familiares: React.FC<FamiliaresProps> = ({ autoOpenAddModal = false
       {/* Header Row: Title, Description & Action Button */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-bold text-black tracking-tight">
+          <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-normal text-black tracking-tight">
             Familiares
           </h1>
           <p className="text-[14px] leading-[22px] text-[var(--color-page-subtitle)] font-normal">
@@ -558,7 +558,7 @@ export const Familiares: React.FC<FamiliaresProps> = ({ autoOpenAddModal = false
             className="w-full max-w-[800px] bg-white rounded-[14px] shadow-[0_20px_60px_rgba(0,0,0,0.2)] p-6 sm:p-8 flex flex-col gap-6 animate-scaleUp max-h-[90vh] overflow-y-auto custom-scrollbar-minimal cursor-default"
           >
             <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#f1f5f9]">
-              <h2 className="text-[20px] font-bold text-black tracking-tight leading-snug">
+              <h2 className="text-[20px] font-normal text-black tracking-tight leading-snug">
                 {editingFamiliar ? 'Editar familiar' : 'Añadir familiar'}
               </h2>
               <button

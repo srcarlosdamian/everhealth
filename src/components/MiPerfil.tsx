@@ -165,7 +165,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
       
       {/* Encabezado Principal: Perfil */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-bold text-black tracking-tight">
+        <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-normal text-black tracking-tight">
           Perfil
         </h1>
         <p className="text-[14px] leading-[22px] text-[var(--color-page-subtitle)] font-normal">
@@ -195,7 +195,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
             
             {/* SECCIÓN 1: Información personal */}
             <div className="flex flex-col gap-5">
-              <h2 className="text-[18px] font-bold text-black tracking-tight">
+              <h2 className="text-[18px] font-normal text-black tracking-tight">
                 Información personal
               </h2>
 
@@ -295,7 +295,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
 
             {/* SECCIÓN 2: Contacto */}
             <div className="flex flex-col gap-5">
-              <h2 className="text-[18px] font-bold text-black tracking-tight">
+              <h2 className="text-[18px] font-normal text-black tracking-tight">
                 Contacto
               </h2>
 
@@ -333,7 +333,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
 
             {/* SECCIÓN 3: Ubicación */}
             <div className="flex flex-col gap-5">
-              <h2 className="text-[18px] font-bold text-black tracking-tight">
+              <h2 className="text-[18px] font-normal text-black tracking-tight">
                 Ubicación
               </h2>
 
@@ -402,7 +402,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
           
           {/* SECCIÓN 1: Cambiar correo de la cuenta */}
           <form onSubmit={handleSaveEmail} className="flex flex-col gap-5">
-            <h2 className="text-[18px] font-bold text-black tracking-tight">
+            <h2 className="text-[18px] font-normal text-black tracking-tight">
               Cambiar correo de la cuenta
             </h2>
 
@@ -443,7 +443,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
 
           {/* SECCIÓN 2: Cambiar contraseña */}
           <form onSubmit={handleSavePassword} className="flex flex-col gap-5">
-            <h2 className="text-[18px] font-bold text-black tracking-tight">
+            <h2 className="text-[18px] font-normal text-black tracking-tight">
               Cambiar contraseña
             </h2>
 
@@ -496,7 +496,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
           <div className="flex flex-col gap-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <h2 className="text-[18px] font-bold text-black tracking-tight">
+                <h2 className="text-[18px] font-normal text-black tracking-tight">
                   Plan de suscripción activo
                 </h2>
                 <Badge variant="success">Suscripción Activa</Badge>
@@ -540,7 +540,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
 
           {/* SECCIÓN 2: Método de pago */}
           <div className="flex flex-col gap-5">
-            <h2 className="text-[18px] font-bold text-black tracking-tight">
+            <h2 className="text-[18px] font-normal text-black tracking-tight">
               Método de pago
             </h2>
 
@@ -570,7 +570,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
 
           {/* SECCIÓN 3: Datos de Facturación */}
           <form onSubmit={handleSaveBilling} className="flex flex-col gap-5">
-            <h2 className="text-[18px] font-bold text-black tracking-tight">
+            <h2 className="text-[18px] font-normal text-black tracking-tight">
               Datos de facturación
             </h2>
 
@@ -627,7 +627,7 @@ export const MiPerfil: React.FC<MiPerfilProps> = ({
 
           {/* SECCIÓN 4: Historial de facturas descargables */}
           <div className="flex flex-col gap-4">
-            <h2 className="text-[18px] font-bold text-black tracking-tight">
+            <h2 className="text-[18px] font-normal text-black tracking-tight">
               Historial de facturas
             </h2>
 

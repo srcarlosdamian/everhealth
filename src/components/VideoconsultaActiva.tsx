@@ -360,7 +360,7 @@ export const VideoconsultaActiva: React.FC<VideoconsultaActivaProps> = ({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#d50475]">
                   {doctorSpecialty}
                 </span>
-                <h1 className="text-[28px] sm:text-[32px] font-bold text-black tracking-tight leading-tight">
+                <h1 className="text-[28px] sm:text-[32px] font-normal text-black tracking-tight leading-tight">
                   {consultationReason}
                 </h1>
                 <p className="text-[14px] text-[#64748b] mt-1 leading-relaxed">
@@ -771,7 +771,7 @@ export const VideoconsultaActiva: React.FC<VideoconsultaActivaProps> = ({
                 </div>
                 <h3
                   id="confirm-end-call-title"
-                  className="text-[18px] sm:text-[19px] font-bold text-black tracking-tight leading-snug"
+                  className="text-[18px] sm:text-[19px] font-normal text-black tracking-tight leading-snug"
                 >
                   ¿Deseas finalizar la videoconsulta?
                 </h3>

@@ -72,7 +72,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
             <div className="flex flex-col">
               {/* Title & Step Indicator */}
               <div className="flex flex-col mb-[32px]">
-                <h1 className="text-[30px] leading-[36px] font-bold text-black mb-[16px]">
+                <h1 className="text-[30px] leading-[36px] font-normal text-black mb-[16px]">
                   TÉRMINOS Y CONDICIONES DEL CLIENTE
                 </h1>
                 <div className="flex items-center gap-[8px] text-[14px] leading-[20px]">
@@ -83,7 +83,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
 
               {/* Section 1: AVISO IMPORTANTE */}
               <div className="flex flex-col gap-[8px] mb-[32px]">
-                <h2 className="text-[20px] leading-[28px] font-bold text-black">
+                <h2 className="text-[20px] leading-[28px] font-normal text-black">
                   AVISO IMPORTANTE
                 </h2>
                 <div className="text-[16px] leading-[24px] font-normal text-black space-y-1">
@@ -99,7 +99,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
 
               {/* Section 2: ACEPTACIÓN Y AUTORIZACIÓN */}
               <div className="flex flex-col gap-[8px] mb-[32px]">
-                <h2 className="text-[20px] leading-[28px] font-bold text-black">
+                <h2 className="text-[20px] leading-[28px] font-normal text-black">
                   ACEPTACIÓN Y AUTORIZACIÓN
                 </h2>
                 <p className="text-[16px] leading-[24px] font-normal text-black">
@@ -109,7 +109,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
 
               {/* Section 3: CONTENIDO DEL SITIO WEB */}
               <div className="flex flex-col gap-[8px] mb-[32px]">
-                <h2 className="text-[20px] leading-[28px] font-bold text-black">
+                <h2 className="text-[20px] leading-[28px] font-normal text-black">
                   CONTENIDO DEL SITIO WEB
                 </h2>
                 <div className="text-[16px] leading-[24px] font-normal text-black space-y-4">
@@ -151,7 +151,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
             >
               {/* Header Title & Step */}
               <div className="flex flex-col mb-[32px]">
-                <h1 className="text-[30px] leading-[36px] font-bold text-black mb-[4px]">
+                <h1 className="text-[30px] leading-[36px] font-normal text-black mb-[4px]">
                   Seguridad de la cuenta
                 </h1>
                 <div className="flex items-center gap-[8px] text-[14px] leading-[20px]">
@@ -210,7 +210,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
               </div>
 
               {/* Section Subtitle: Contraseña */}
-              <h2 className="text-[20px] leading-[28px] font-bold text-black mb-[32px]">
+              <h2 className="text-[20px] leading-[28px] font-normal text-black mb-[32px]">
                 Contraseña
               </h2>
 
@@ -325,7 +325,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
                 >
                   <ArrowLeft className="w-[20px] h-[20px]" />
                 </button>
-                <h1 className="text-[30px] leading-[36px] font-bold text-black mb-[4px]">
+                <h1 className="text-[30px] leading-[36px] font-normal text-black mb-[4px]">
                   Cuéntanos un poco sobre ti
                 </h1>
                 <div className="flex items-center gap-[8px] text-[14px] leading-[20px]">
@@ -335,7 +335,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
               </div>
 
               {/* Section: Tus datos personales */}
-              <h2 className="text-[20px] leading-[28px] font-bold text-black mb-[32px]">
+              <h2 className="text-[20px] leading-[28px] font-normal text-black mb-[32px]">
                 Tus datos personales
               </h2>
 
@@ -380,7 +380,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
               </div>
 
               {/* Section: Fecha de nacimiento */}
-              <h2 className="text-[20px] leading-[28px] font-bold text-black mb-[32px]">
+              <h2 className="text-[20px] leading-[28px] font-normal text-black mb-[32px]">
                 Fecha de nacimiento
               </h2>
 
@@ -414,7 +414,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({
               </div>
 
               {/* Section: Ubicación y zona horaria */}
-              <h2 className="text-[20px] leading-[28px] font-bold text-black mb-[32px]">
+              <h2 className="text-[20px] leading-[28px] font-normal text-black mb-[32px]">
                 Ubicación y zona horaria
               </h2>
 

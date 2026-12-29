@@ -432,7 +432,7 @@ export const HelpCenter: React.FC<HelpCenterProps> = ({
       {/* Header Panel minimalista: Sin icono, solo Help Center, y subtítulo conservado */}
       <div className="px-5 py-3.5 border-b border-[#f1f5f9] flex items-center justify-between gap-3 shrink-0 bg-white">
         <div className="flex flex-col">
-          <h2 className="text-[18px] sm:text-[20px] font-bold text-black leading-tight tracking-tight">
+          <h2 className="text-[18px] sm:text-[20px] font-normal text-black leading-tight tracking-tight">
             Help Center
           </h2>
           <span className="text-[13px] text-[var(--color-page-subtitle)] font-normal mt-0.5">
@@ -493,7 +493,7 @@ export const HelpCenter: React.FC<HelpCenterProps> = ({
             <div className="bg-white p-2 flex flex-col gap-4 text-[14px]">
               {/* Título y descripción */}
               <div className="flex flex-col gap-1">
-                <h3 className="text-[15px] font-bold text-black leading-tight">
+                <h3 className="text-[15px] font-normal text-black leading-tight">
                   Soporte Técnico Directo
                 </h3>
                 <p className="text-[13px] text-[var(--color-page-subtitle)] font-normal leading-relaxed">

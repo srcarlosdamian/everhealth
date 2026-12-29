@@ -55,7 +55,7 @@ export const ModalGinecologia: React.FC<ModalGinecologiaProps> = ({
         
         {/* Header */}
         <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#f1f5f9]">
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-black tracking-tight leading-snug">
+          <h2 className="text-[20px] sm:text-[22px] font-normal text-black tracking-tight leading-snug">
             Ginecología
           </h2>
           <button
@@ -75,7 +75,7 @@ export const ModalGinecologia: React.FC<ModalGinecologiaProps> = ({
 
         {/* Patologías Section - Checkbox rosa CTA, contenedor cuadrado (rounded-none), borde gris claro y fondo sutil gris 50 */}
         <div className="flex flex-col gap-3">
-          <h3 className="text-[17px] font-bold text-black">Patologías</h3>
+          <h3 className="text-[17px] font-normal text-black">Patologías</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {patologias.map((item) => {
               const isChecked = selectedPatologias.includes(item.title);
@@ -102,7 +102,7 @@ export const ModalGinecologia: React.FC<ModalGinecologiaProps> = ({
 
         {/* Antecedentes Section - Con SegmentedToggle gris reutilizable y contenedores cuadrados */}
         <div className="flex flex-col gap-3">
-          <h3 className="text-[17px] font-bold text-black">Antecedentes</h3>
+          <h3 className="text-[17px] font-normal text-black">Antecedentes</h3>
           <div className="flex flex-col gap-3">
             
             {/* Pregunta 1 */}

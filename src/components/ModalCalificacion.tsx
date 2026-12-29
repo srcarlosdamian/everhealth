@@ -55,7 +55,7 @@ export const ModalCalificacion: React.FC<ModalCalificacionProps> = ({
         <div className="px-5 sm:px-6 py-4 border-b border-[#f1f5f9] flex items-center justify-between gap-4 shrink-0 bg-white">
           <h2
             id="modal-calificacion-title"
-            className="text-[18px] sm:text-[20px] font-bold text-black tracking-tight leading-tight"
+            className="text-[18px] sm:text-[20px] font-normal text-black tracking-tight leading-tight"
           >
             Valora tu experiencia
           </h2>

@@ -309,7 +309,7 @@ export const HistorialConsultas: React.FC<HistorialConsultasProps> = ({
       {/* ================= 1. CABECERA: TÍTULO, SUBTÍTULO & + CREA NUEVA CONSULTA ================= */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-bold text-black tracking-tight">
+          <h1 className="text-[28px] sm:text-[32px] leading-[38px] font-normal text-black tracking-tight">
             Consultas
           </h1>
           <p className="text-[14px] leading-[22px] text-[var(--color-page-subtitle)] font-normal">
